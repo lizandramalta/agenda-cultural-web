@@ -1,122 +1,109 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { ThemeSelector } from "./components/ThemeSelector";
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
+    <div className="flex flex-col gap-stack-lg p-inset-md">
+      <ThemeSelector />
+      <div className="bg-surface-background-primary">
+        <article className="flex flex-col gap-stack-md bg-surface-card pb-inset-md">
+          <h1 className="text-heading-page text-foreground-primary">
+            Descubra experiências culturais
+          </h1>
+
+          <h2 className="text-heading-section text-foreground-primary">
+            Eventos em destaque
+          </h2>
+
+          <h3 className="text-heading-component text-foreground-primary">
+            Festival de música independente
+          </h3>
+
+          <p className="text-body-primary text-foreground-primary">
+            Explore shows, exposições, peças, feiras e workshops na sua cidade.
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+
+          <p className="text-body-secondary text-foreground-secondary">
+            Sábado, às 19h · Centro Cultural
+          </p>
+
+          <span className="text-caption-auxiliary text-foreground-tertiary">
+            Classificação livre
+          </span>
+        </article>
+
+        <article
+          className="
+    flex
+    flex-col
+    gap-stack-sm
+    rounded-2xl
+    border
+    border-border-subtle
+    bg-surface-card
+    p-inset-lg
+  "
         >
-          Count is {count}
-        </button>
-      </section>
+          <h2 className="text-heading-component text-foreground-primary">
+            Festival de música independente
+          </h2>
 
-      <div className="ticks"></div>
+          <p className="text-body-secondary text-foreground-secondary">
+            Sábado, às 19h · Centro Cultural
+          </p>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          <div className="mt-stack-md flex items-center gap-inline-xs">
+            <button
+              className="
+        rounded-xl
+        bg-brand-primary
+        px-inset-md
+        py-inset-sm
+        text-body-secondary
+        text-brand-on-primary
+      "
+            >
+              Ver evento
+            </button>
+          </div>
+        </article>
+      </div>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <button
+        className="
+    bg-brand-primary
+    text-brand-on-primary
+    hover:bg-brand-primary-hover
+    active:bg-brand-primary-pressed
+    focus-visible:outline-2
+    focus-visible:outline-brand-focus
+    p-inset-md
+  "
+      >
+        Ver evento
+      </button>
+      <div
+        className="
+    border
+    border-success-border
+    bg-success-surface
+    text-success-foreground
+  "
+      >
+        Inscrição realizada com sucesso.
+      </div>
+      <div
+        className="
+    border
+    border-success-border
+    bg-success-surface
+    text-success-foreground
+  "
+      >
+        Inscrição realizada com sucesso.
+      </div>
+      <div className="bg-brand-gradient text-brand-on-primary">
+        Agenda Cultural
+      </div>
+    </div>
+  );
 }
-
-export default App

@@ -1,111 +1,565 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================================
+   LIGHT THEME
+   ========================================================= */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  color-scheme: light;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* ---------------------------------------------------------
+     Brand
+     --------------------------------------------------------- */
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  --theme-brand-primary: #6d28d9;
+  --theme-brand-on-primary: #ffffff;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  --theme-brand-primary-hover: #5b21b6;
+  --theme-brand-primary-pressed: #4c1d95;
+
+  --theme-brand-primary-soft: #ede9fe;
+  --theme-brand-on-primary-soft: #5b21b6;
+
+  --theme-brand-focus: #7c3aed;
+
+  --theme-brand-gradient-start: #6d28d9;
+  --theme-brand-gradient-end: #ec4899;
+
+  --theme-brand-gradient: linear-gradient(
+    90deg,
+    var(--theme-brand-gradient-start) 0%,
+    var(--theme-brand-gradient-end) 100%
+  );
+
+  /* ---------------------------------------------------------
+     Accent
+     --------------------------------------------------------- */
+
+  --theme-accent-pink: #ec4899;
+  --theme-accent-pink-soft: #fce7f3;
+
+  --theme-accent-blue: #2563eb;
+  --theme-accent-blue-soft: #dbeafe;
+
+  --theme-accent-green: #047857;
+  --theme-accent-green-soft: #d1fae5;
+
+  /* ---------------------------------------------------------
+     Surfaces
+     --------------------------------------------------------- */
+
+  --theme-surface-background-primary: #f8fafc;
+  --theme-surface-background-secondary: #f1f5f9;
+
+  --theme-surface-card: #ffffff;
+  --theme-surface-elevated: #ffffff;
+
+  --theme-surface-interactive: #f8fafc;
+  --theme-surface-hover: #f1f5f9;
+  --theme-surface-selected: #ede9fe;
+  --theme-surface-disabled: #f1f5f9;
+
+  --theme-surface-overlay: rgb(15 23 42 / 50%);
+
+  /* ---------------------------------------------------------
+     Text
+     --------------------------------------------------------- */
+
+  --theme-text-primary: #0f172a;
+  --theme-text-secondary: #475569;
+  --theme-text-tertiary: #64748b;
+  --theme-text-disabled: #94a3b8;
+
+  --theme-text-link: #6d28d9;
+
+  --theme-text-on-brand: #ffffff;
+  --theme-text-on-warning: #451a03;
+
+  /* ---------------------------------------------------------
+     Icon
+     --------------------------------------------------------- */
+
+  --theme-icon-primary: #1e293b;
+  --theme-icon-secondary: #64748b;
+  --theme-icon-disabled: #94a3b8;
+
+  --theme-icon-brand: #6d28d9;
+  --theme-icon-on-brand: #ffffff;
+
+  /* ---------------------------------------------------------
+     Feedback — Success
+     --------------------------------------------------------- */
+
+  --theme-feedback-success-surface: #dcfce7;
+  --theme-feedback-success-foreground: #166534;
+  --theme-feedback-success-border: #86efac;
+  --theme-feedback-success-solid: #15803d;
+  --theme-feedback-success-on-solid: #ffffff;
+
+  /* ---------------------------------------------------------
+     Feedback — Warning
+     --------------------------------------------------------- */
+
+  --theme-feedback-warning-surface: #fef3c7;
+  --theme-feedback-warning-foreground: #92400e;
+  --theme-feedback-warning-border: #fcd34d;
+  --theme-feedback-warning-solid: #d97706;
+  --theme-feedback-warning-on-solid: #ffffff;
+
+  /* ---------------------------------------------------------
+     Feedback — Danger
+     --------------------------------------------------------- */
+
+  --theme-feedback-danger-surface: #fee2e2;
+  --theme-feedback-danger-foreground: #b91c1c;
+  --theme-feedback-danger-border: #fca5a5;
+  --theme-feedback-danger-solid: #dc2626;
+  --theme-feedback-danger-on-solid: #ffffff;
+
+  /* ---------------------------------------------------------
+     Feedback — Info
+     --------------------------------------------------------- */
+
+  --theme-feedback-info-surface: #dbeafe;
+  --theme-feedback-info-foreground: #1d4ed8;
+  --theme-feedback-info-border: #93c5fd;
+  --theme-feedback-info-solid: #2563eb;
+  --theme-feedback-info-on-solid: #ffffff;
+}
+
+/* =========================================================
+   DARK THEME
+   ========================================================= */
+
+.dark {
+  color-scheme: dark;
+
+  /* ---------------------------------------------------------
+     Brand
+     --------------------------------------------------------- */
+
+  --theme-brand-primary: #8b5cf6;
+  --theme-brand-on-primary: #ffffff;
+
+  --theme-brand-primary-hover: #7c3aed;
+  --theme-brand-primary-pressed: #6d28d9;
+
+  --theme-brand-primary-soft: #2e1f4f;
+  --theme-brand-on-primary-soft: #c4b5fd;
+
+  --theme-brand-focus: #a78bfa;
+
+  --theme-brand-gradient-start: #7c3aed;
+  --theme-brand-gradient-end: #db2777;
+
+  --theme-brand-gradient: linear-gradient(
+    90deg,
+    var(--theme-brand-gradient-start) 0%,
+    var(--theme-brand-gradient-end) 100%
+  );
+
+  /* ---------------------------------------------------------
+     Accent
+     --------------------------------------------------------- */
+
+  --theme-accent-pink: #f9a8d4;
+  --theme-accent-pink-soft: #4a1d36;
+
+  --theme-accent-blue: #93c5fd;
+  --theme-accent-blue-soft: #172b4d;
+
+  --theme-accent-green: #6ee7b7;
+  --theme-accent-green-soft: #123b32;
+
+  /* ---------------------------------------------------------
+     Surfaces
+     --------------------------------------------------------- */
+
+  --theme-surface-background-primary: #080b14;
+  --theme-surface-background-secondary: #0f172a;
+
+  --theme-surface-card: #151d2e;
+  --theme-surface-elevated: #1e293b;
+
+  --theme-surface-interactive: #202b3c;
+  --theme-surface-hover: #263449;
+  --theme-surface-selected: #2e1f4f;
+  --theme-surface-disabled: #1e293b;
+
+  --theme-surface-overlay: rgb(2 6 23 / 70%);
+
+  /* ---------------------------------------------------------
+     Text
+     --------------------------------------------------------- */
+
+  --theme-text-primary: #f8fafc;
+  --theme-text-secondary: #cbd5e1;
+  --theme-text-tertiary: #94a3b8;
+  --theme-text-disabled: #64748b;
+
+  --theme-text-link: #c4b5fd;
+
+  --theme-text-on-brand: #ffffff;
+  --theme-text-on-warning: #451a03;
+
+  /* ---------------------------------------------------------
+     Icon
+     --------------------------------------------------------- */
+
+  --theme-icon-primary: #e2e8f0;
+  --theme-icon-secondary: #94a3b8;
+  --theme-icon-disabled: #64748b;
+
+  --theme-icon-brand: #c4b5fd;
+  --theme-icon-on-brand: #ffffff;
+
+  /* ---------------------------------------------------------
+     Feedback — Success
+     --------------------------------------------------------- */
+
+  --theme-feedback-success-surface: #123b2a;
+  --theme-feedback-success-foreground: #86efac;
+  --theme-feedback-success-border: #166534;
+  --theme-feedback-success-solid: #22c55e;
+  --theme-feedback-success-on-solid: #052e16;
+
+  /* ---------------------------------------------------------
+     Feedback — Warning
+     --------------------------------------------------------- */
+
+  --theme-feedback-warning-surface: #422f0b;
+  --theme-feedback-warning-foreground: #fcd34d;
+  --theme-feedback-warning-border: #92400e;
+  --theme-feedback-warning-solid: #f59e0b;
+  --theme-feedback-warning-on-solid: #451a03;
+
+  /* ---------------------------------------------------------
+     Feedback — Danger
+     --------------------------------------------------------- */
+
+  --theme-feedback-danger-surface: #451a1a;
+  --theme-feedback-danger-foreground: #fca5a5;
+  --theme-feedback-danger-border: #b91c1c;
+  --theme-feedback-danger-solid: #ef4444;
+  --theme-feedback-danger-on-solid: #ffffff;
+
+  /* ---------------------------------------------------------
+     Feedback — Info
+     --------------------------------------------------------- */
+
+  --theme-feedback-info-surface: #172d4f;
+  --theme-feedback-info-foreground: #93c5fd;
+  --theme-feedback-info-border: #1d4ed8;
+  --theme-feedback-info-solid: #3b82f6;
+  --theme-feedback-info-on-solid: #ffffff;
+}
+
+/* =========================================================
+   ALIASES
+   ========================================================= */
+
+@theme inline {
+  /* =========================================================
+   COLORS
+   ========================================================= */
+
+  /* Brand */
+
+  --color-brand-primary: var(--theme-brand-primary);
+  --color-brand-on-primary: var(--theme-brand-on-primary);
+
+  --color-brand-primary-hover: var(--theme-brand-primary-hover);
+  --color-brand-primary-pressed: var(--theme-brand-primary-pressed);
+
+  --color-brand-primary-soft: var(--theme-brand-primary-soft);
+  --color-brand-on-primary-soft: var(--theme-brand-on-primary-soft);
+
+  --color-brand-focus: var(--theme-brand-focus);
+
+  --color-brand-gradient-start: var(--theme-brand-gradient-start);
+  --color-brand-gradient-end: var(--theme-brand-gradient-end);
+
+  /* Accent */
+
+  --color-accent-pink: var(--theme-accent-pink);
+  --color-accent-pink-soft: var(--theme-accent-pink-soft);
+
+  --color-accent-blue: var(--theme-accent-blue);
+  --color-accent-blue-soft: var(--theme-accent-blue-soft);
+
+  --color-accent-green: var(--theme-accent-green);
+  --color-accent-green-soft: var(--theme-accent-green-soft);
+
+  /* Surfaces */
+
+  --color-surface-background-primary: var(--theme-surface-background-primary);
+
+  --color-surface-background-secondary: var(
+    --theme-surface-background-secondary
+  );
+
+  --color-surface-card: var(--theme-surface-card);
+  --color-surface-elevated: var(--theme-surface-elevated);
+
+  --color-surface-interactive: var(--theme-surface-interactive);
+  --color-surface-hover: var(--theme-surface-hover);
+  --color-surface-selected: var(--theme-surface-selected);
+  --color-surface-disabled: var(--theme-surface-disabled);
+
+  --color-surface-overlay: var(--theme-surface-overlay);
+
+  /* Text */
+
+  --color-foreground-primary: var(--theme-text-primary);
+  --color-foreground-secondary: var(--theme-text-secondary);
+  --color-foreground-tertiary: var(--theme-text-tertiary);
+  --color-foreground-disabled: var(--theme-text-disabled);
+
+  --color-foreground-link: var(--theme-text-link);
+
+  --color-foreground-on-brand: var(--theme-text-on-brand);
+  --color-foreground-on-warning: var(--theme-text-on-warning);
+
+  /* Icons */
+
+  --color-icon-primary: var(--theme-icon-primary);
+  --color-icon-secondary: var(--theme-icon-secondary);
+  --color-icon-disabled: var(--theme-icon-disabled);
+
+  --color-icon-brand: var(--theme-icon-brand);
+  --color-icon-on-brand: var(--theme-icon-on-brand);
+
+  /* Success */
+
+  --color-success-surface: var(--theme-feedback-success-surface);
+  --color-success-foreground: var(--theme-feedback-success-foreground);
+  --color-success-border: var(--theme-feedback-success-border);
+  --color-success-solid: var(--theme-feedback-success-solid);
+  --color-success-on-solid: var(--theme-feedback-success-on-solid);
+
+  /* Warning */
+
+  --color-warning-surface: var(--theme-feedback-warning-surface);
+  --color-warning-foreground: var(--theme-feedback-warning-foreground);
+  --color-warning-border: var(--theme-feedback-warning-border);
+  --color-warning-solid: var(--theme-feedback-warning-solid);
+  --color-warning-on-solid: var(--theme-feedback-warning-on-solid);
+
+  /* Danger */
+
+  --color-danger-surface: var(--theme-feedback-danger-surface);
+  --color-danger-foreground: var(--theme-feedback-danger-foreground);
+  --color-danger-border: var(--theme-feedback-danger-border);
+  --color-danger-solid: var(--theme-feedback-danger-solid);
+  --color-danger-on-solid: var(--theme-feedback-danger-on-solid);
+
+  /* Info */
+
+  --color-info-surface: var(--theme-feedback-info-surface);
+  --color-info-foreground: var(--theme-feedback-info-foreground);
+  --color-info-border: var(--theme-feedback-info-border);
+  --color-info-solid: var(--theme-feedback-info-solid);
+  --color-info-on-solid: var(--theme-feedback-info-on-solid);
+}
+
+@theme {
+  /* =========================================================
+    Font Family
+    ========================================================= */
+
+  --font-sans:
+    "Poppins", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+
+  --font-poppins: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  /* =========================================================
+    Spacing
+    ========================================================= */
+
+  --spacing: 0.4rem;
+
+  /* =========================================================
+    INLINE
+
+    Horizontal spacing between elements.
+    ========================================================= */
+
+  --spacing-inline-2xs: 0.4rem; /* 4px */
+  --spacing-inline-xs: 0.8rem; /* 8px */
+  --spacing-inline-sm: 1.2rem; /* 12px */
+  --spacing-inline-md: 1.6rem; /* 16px */
+  --spacing-inline-lg: 2.4rem; /* 24px */
+
+  /* =========================================================
+    STACK
+
+    Vertical spacing between elements.
+    ========================================================= */
+
+  --spacing-stack-xs: 0.8rem; /* 8px */
+  --spacing-stack-sm: 1.2rem; /* 12px */
+  --spacing-stack-md: 1.6rem; /* 16px */
+  --spacing-stack-lg: 2.4rem; /* 24px */
+  --spacing-stack-xl: 3.2rem; /* 32px */
+  --spacing-stack-2xl: 4.8rem; /* 48px */
+  --spacing-stack-3xl: 6.4rem; /* 64px */
+
+  /* =========================================================
+    INSET
+
+    Internal padding inside elements.
+    ========================================================= */
+
+  --spacing-inset-xs: 0.8rem; /* 8px */
+  --spacing-inset-sm: 1.2rem; /* 12px */
+  --spacing-inset-md: 1.6rem; /* 16px */
+  --spacing-inset-lg: 2.4rem; /* 24px */
+  --spacing-inset-xl: 3.2rem; /* 32px */
+
+  /* =========================================================
+    LAYOUT — GUTTERS
+
+    Lateral margins responsives of the page.
+    ========================================================= */
+
+  --spacing-layout-gutter-mobile: 1.6rem; /* 16px */
+  --spacing-layout-gutter-tablet: 2.4rem; /* 24px */
+  --spacing-layout-gutter-desktop: 4.8rem; /* 48px */
+  --spacing-layout-gutter-wide: 6.4rem; /* 64px */
+
+  /* =========================================================
+    LAYOUT — SECTIONS
+
+    Separation between sections of the page.
+    ========================================================= */
+
+  --spacing-layout-section-compact: 3.2rem; /* 32px */
+  --spacing-layout-section-default: 4.8rem; /* 48px */
+  --spacing-layout-section-spacious: 6.4rem; /* 64px */
+  --spacing-layout-section-hero: 9.6rem; /* 96px */
+
+  /* =========================================================
+    BORDER RADIUS — PRIMITIVES
+    ========================================================= */
+
+  --radius-none: 0;
+
+  --radius-xs: 0.4rem; /* 4px */
+  --radius-sm: 0.8rem; /* 8px */
+  --radius-md: 1.2rem; /* 12px */
+  --radius-lg: 1.6rem; /* 16px */
+  --radius-xl: 2.4rem; /* 24px */
+  --radius-2xl: 3.2rem; /* 32px */
+
+  /* =========================================================
+    BORDER RADIUS — SEMANTIC
+    ========================================================= */
+
+  --radius-control-small: 0.8rem; /* 8px */
+  --radius-control: 1.2rem; /* 12px */
+
+  --radius-card: 1.6rem; /* 16px */
+  --radius-card-featured: 2.4rem; /* 24px */
+
+  --radius-surface: 1.6rem; /* 16px */
+  --radius-modal: 2.4rem; /* 24px */
+
+  --radius-media: 1.6rem; /* 16px */
+
+  /* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+
+  /* =========================================================
+    Heading — Page
+    32px / 120% / Bold
+    ========================================================= */
+
+  --text-heading-page: 3.2rem;
+  --text-heading-page--line-height: 1.2;
+  --text-heading-page--font-weight: 700;
+  --text-heading-page--letter-spacing: 0em;
+
+  /* =========================================================
+    Heading — Section
+    24px / 120% / Bold
+    ========================================================= */
+
+  --text-heading-section: 2.4rem;
+  --text-heading-section--line-height: 1.2;
+  --text-heading-section--font-weight: 700;
+  --text-heading-section--letter-spacing: 0em;
+
+  /* =========================================================
+    Heading — Subsection
+    20px / 120% / SemiBold
+    ========================================================= */
+
+  --text-heading-subsection: 2rem;
+  --text-heading-subsection--line-height: 1.2;
+  --text-heading-subsection--font-weight: 600;
+  --text-heading-subsection--letter-spacing: 0em;
+
+  /* =========================================================
+    Heading — Component
+    18px / 120% / SemiBold
+    ========================================================= */
+
+  --text-heading-component: 1.8rem;
+  --text-heading-component--line-height: 1.2;
+  --text-heading-component--font-weight: 600;
+  --text-heading-component--letter-spacing: 0em;
+
+  /* =========================================================
+    Body — Primary
+    16px / 150% / Regular
+    ========================================================= */
+
+  --text-body-primary: 1.6rem;
+  --text-body-primary--line-height: 1.5;
+  --text-body-primary--font-weight: 400;
+  --text-body-primary--letter-spacing: 0em;
+
+  /* =========================================================
+    Body — Secondary
+    14px / 150% / Regular
+    ========================================================= */
+
+  --text-body-secondary: 1.4rem;
+  --text-body-secondary--line-height: 1.5;
+  --text-body-secondary--font-weight: 400;
+  --text-body-secondary--letter-spacing: 0em;
+
+  /* =========================================================
+    Caption — Auxiliary
+    12px / 150% / Regular
+    ========================================================= */
+
+  --text-caption-auxiliary: 1.2rem;
+  --text-caption-auxiliary--line-height: 1.5;
+  --text-caption-auxiliary--font-weight: 400;
+  --text-caption-auxiliary--letter-spacing: 0em;
+}
+
+@utility bg-brand-gradient {
+  background-image: var(--theme-brand-gradient);
+}
+
+@layer base {
+  html {
+    font-size: 62.5%;
+    font-family: var(--font-sans);
   }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  body {
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    font-size: 1.6rem;
+    background-color: var(--theme-surface-background-primary);
+    color: var(--theme-text-primary);
   }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }

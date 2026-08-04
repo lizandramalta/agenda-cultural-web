@@ -1,5 +1,5 @@
-import type { Theme } from "../contexts/ThemeContext";
-import { useTheme } from "../hooks/useTheme";
+import type { Theme } from "../../../contexts/ThemeContext";
+import { useTheme } from "../../../hooks/useTheme";
 
 export function ThemeSelector() {
   const { theme, setTheme } = useTheme();

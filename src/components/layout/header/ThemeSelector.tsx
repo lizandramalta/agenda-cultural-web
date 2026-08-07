@@ -1,24 +1,28 @@
-import type { Theme } from "../../../contexts/ThemeContext";
+import { Moon, Sun } from "lucide-react";
 import { useTheme } from "../../../hooks/useTheme";
 
+const ICON_SIZE = 15;
+
 export function ThemeSelector() {
-  const { theme, setTheme } = useTheme();
+  const { theme, toogleTheme } = useTheme();
+  const Icon = theme === "light" ? Sun : Moon;
 
   return (
-    <label className="flex items-center gap-3 text-foreground-primary">
-      <span>Theme</span>
-
-      <select
-        value={theme}
-        onChange={(event) => setTheme(event.target.value as Theme)}
-        className="
-          rounded-lg border border-success-border
-          bg-surface-card px-3 py-2 text-foreground-primary
-        "
-      >
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
-      </select>
-    </label>
+    <div
+      className="
+      flex 
+      h-11 w-11 
+      cursor-pointer 
+      items-center justify-center 
+      rounded-control
+      border-2 
+      border-foreground-tertiary 
+      transition-opacity 
+      hover:opacity-70
+      "
+      onClick={() => toogleTheme()}
+    >
+      <Icon size={ICON_SIZE} />
+    </div>
   );
 }

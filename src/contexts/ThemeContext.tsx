@@ -4,7 +4,7 @@ export type Theme = "light" | "dark";
 
 type ThemeContextValue = {
   theme: Theme;
-  setTheme: (theme: Theme) => void;
+  toogleTheme: () => void;
 };
 
 export const ThemeContext = createContext<ThemeContextValue | undefined>(
@@ -40,12 +40,13 @@ const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
     applyTheme(theme);
   }, [theme]);
 
-  const setTheme = (nextTheme: Theme) => {
+  const toogleTheme = () => {
+    const nextTheme: Theme = theme === "dark" ? "light" : "dark";
     setThemeState(nextTheme);
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme }}>
+    <ThemeContext.Provider value={{ theme, toogleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

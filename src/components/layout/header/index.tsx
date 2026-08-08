@@ -19,8 +19,6 @@ export function Header() {
         >
           <MenuItem to="/" label="Início" end />
           <MenuItem to="/events" label="Eventos" />
-          <MenuItem to="/favorites" label="Favoritos" />
-          <MenuItem to="/subscriptions" label="Minhas inscrições" />
         </nav>
 
         <div className="flex items-center gap-inline-xs">

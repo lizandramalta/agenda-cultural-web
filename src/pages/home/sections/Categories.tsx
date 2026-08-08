@@ -1,7 +1,6 @@
 import { MoveRight } from "lucide-react";
 import { EventCategory } from "../../../@types";
 import { SectionLayout } from "../../../layout";
-import { NavLink } from "react-router";
 
 const categoryAvatarColors: Record<EventCategory, string> = {
   [EventCategory.MUSIC]: "bg-accent-pink-soft text-accent-pink",
@@ -34,13 +33,6 @@ export function Categories({ onSelect }: CategoriesProps) {
               Encontre eventos do seu jeito
             </p>
           </div>
-          <NavLink
-            to={"/events"}
-            className="flex min-h-11 items-center gap-inline-2xs self-start text-foreground-link text-body-secondary font-bold sm:self-auto"
-          >
-            <span>Ver todos</span>
-            <MoveRight size={12} />
-          </NavLink>
         </div>
 
         <div className="grid grid-cols-1 gap-inset-md sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">

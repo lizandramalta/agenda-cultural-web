@@ -1,10 +1,5 @@
 import { createBrowserRouter } from "react-router";
-import {
-  EventsPage,
-  FavoritesPage,
-  HomePage,
-  SubscriptionsPage,
-} from "../pages";
+import { EventsPage, HomePage } from "../pages";
 import { AppLayout } from "../layout";
 
 export type Path = "/" | "/events" | "/favorites" | "/subscriptions";
@@ -20,14 +15,6 @@ export const routes = createBrowserRouter([
       {
         path: "events",
         Component: EventsPage,
-      },
-      {
-        path: "favorites",
-        Component: FavoritesPage,
-      },
-      {
-        path: "subscriptions",
-        Component: SubscriptionsPage,
       },
     ],
   },

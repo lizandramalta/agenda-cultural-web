@@ -11,12 +11,12 @@ export function ThemeSelector() {
     <div
       className="
       flex 
-      h-11 w-11 
+      h-8 w-8 
       cursor-pointer 
       items-center justify-center 
       rounded-control
       border-2 
-      border-foreground-tertiary 
+      border-foreground-default
       transition-opacity 
       hover:opacity-70
       "

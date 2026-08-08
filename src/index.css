@@ -80,6 +80,12 @@
   --theme-text-on-warning: #451a03;
 
   /* ---------------------------------------------------------
+     Border
+     --------------------------------------------------------- */
+
+  --theme-border-default: #e2e8f0;
+
+  /* ---------------------------------------------------------
      Icon
      --------------------------------------------------------- */
 
@@ -207,6 +213,12 @@
   --theme-text-on-warning: #451a03;
 
   /* ---------------------------------------------------------
+     Border
+     --------------------------------------------------------- */
+
+  --theme-border-default: #e2e8f0;
+
+  /* ---------------------------------------------------------
      Icon
      --------------------------------------------------------- */
 
@@ -324,8 +336,10 @@
   --color-foreground-on-brand: var(--theme-text-on-brand);
   --color-foreground-on-warning: var(--theme-text-on-warning);
 
-  /* Icons */
+  /* Border */
+  --color-foreground-default: var(--theme-border-default);
 
+  /* Icons */
   --color-icon-primary: var(--theme-icon-primary);
   --color-icon-secondary: var(--theme-icon-secondary);
   --color-icon-disabled: var(--theme-icon-disabled);

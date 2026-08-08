@@ -6,6 +6,7 @@ import {
 import { categoryTerms } from "../constants/event-category.constants";
 import { mapEventDTOToEventData } from "../mappers/event.mapper";
 import type { TicketmasterDiscoveryAPIResponseDTO } from "../types/discovery-api-response-dto";
+import { formatDateToServer } from "../../../../utils/DateUtils";
 import { api } from "./api";
 
 const UPCOMING_EVENTS_LIMIT = 6;
@@ -23,7 +24,7 @@ export const getUpcomingEvents = async (filters: UpcomingEventsFilters) => {
   const { category, endDate, startDate } = filters;
 
   const params = new URLSearchParams({
-    startDateTime: new Date().toISOString(),
+    startDateTime: formatDateToServer(new Date()),
     includeTBA: "no",
     includeTBD: "no",
     includeTest: "no",
@@ -33,17 +34,15 @@ export const getUpcomingEvents = async (filters: UpcomingEventsFilters) => {
   });
 
   if (startDate && !isEmpty(startDate)) {
-    params.set("startDateTime", startDate);
+    params.set("startDateTime", formatDateToServer(startDate));
   }
 
   if (endDate && !isEmpty(endDate)) {
-    params.append("endDateTime", endDate);
+    params.append("endDateTime", formatDateToServer(endDate));
   }
 
   if (category && !isEmpty(category)) {
-    const classificationNames = categoryTerms[category];
-
-    classificationNames.forEach((classificationName) => {
+    categoryTerms[category].forEach((classificationName) => {
       params.append("classificationName", classificationName);
     });
   }
@@ -55,8 +54,13 @@ export const getUpcomingEvents = async (filters: UpcomingEventsFilters) => {
     },
   );
 
-  return (data._embedded?.events ?? [])
+  const events = (data._embedded?.events ?? [])
     .filter((event) => event.images.length > 0)
-    .slice(0, UPCOMING_EVENTS_LIMIT)
     .map(mapEventDTOToEventData);
+
+  const filteredEvents = category
+    ? events.filter((event) => event.category === category)
+    : events;
+
+  return filteredEvents.slice(0, UPCOMING_EVENTS_LIMIT);
 };

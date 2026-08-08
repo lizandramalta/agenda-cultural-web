@@ -22,7 +22,9 @@ function getMainImage(images?: TicketmasterImage[]) {
       return secondImage.width - firstImage.width;
     });
 
-  return landscapeImages[0].url ?? eventImages[0].url ?? undefined;
+  const mainImage = landscapeImages[0] ?? eventImages[0] ?? images?.[0];
+
+  return mainImage?.url;
 }
 
 export const mapEventDTOToEventData = (

@@ -2,6 +2,7 @@ import type { EventSearchFilters } from "../../../../@types";
 import { DISCOVERY_ENDPOINT } from "../constants/endpoints.constants";
 import { mapEventDTOToEventData } from "../mappers/event.mapper";
 import type { TicketmasterDiscoveryAPIResponseDTO } from "../types/discovery-api-response-dto";
+import { formatDateToServer } from "../../../../utils/DateUtils";
 import { api } from "./api";
 
 const UPCOMING_EVENTS_LIMIT = 6;
@@ -19,7 +20,7 @@ export const searchEvent = async (filters: SearchEventFilters) => {
   const { city, query, stateCode } = filters;
 
   const params = new URLSearchParams({
-    startDateTime: new Date().toISOString(),
+    startDateTime: formatDateToServer(new Date()),
     includeTBA: "no",
     includeTBD: "no",
     includeTest: "no",

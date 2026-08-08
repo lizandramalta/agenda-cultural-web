@@ -3,7 +3,7 @@ import { UpcomingEvents } from "./sections/UpcomingEvents";
 
 export function HomePage() {
   return (
-    <div className="bg-surface-background-primary p-inset-lg">
+    <div className="bg-surface-background-primary">
       <Hero />
       <Categories />
       <FeaturedEvents />

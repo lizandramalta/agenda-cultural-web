@@ -9,7 +9,7 @@ type EventCardProps = {
 
 export function EventCard({ eventData }: EventCardProps) {
   return (
-    <article className="grid h-[56rem] grid-rows-2 overflow-hidden rounded-card-featured border-2 border-foreground-default bg-surface-card">
+    <article className="grid h-[52rem] grid-rows-2 overflow-hidden rounded-card-featured border-2 border-foreground-default bg-surface-card sm:h-[56rem]">
       <div className="relative min-h-0 overflow-hidden">
         {eventData.image && eventData.image.length != 0 ? (
           <img
@@ -67,7 +67,7 @@ export function EventCard({ eventData }: EventCardProps) {
         <div className="flex items-end justify-end border-t-2 border-foreground-default p-inset-md">
           <NavLink
             to={"/events"}
-            className="flex items-center gap-inline-2xs text-foreground-link text-body-secondary font-bold"
+            className="flex min-h-11 items-center gap-inline-2xs text-foreground-link text-body-secondary font-bold"
           >
             <span>Ver detalhes</span>
             <MoveRight size={12} />

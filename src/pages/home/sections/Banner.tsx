@@ -4,7 +4,7 @@ export function Banner() {
   return (
     <SectionLayout>
       <div className="flex flex-col gap-inset-lg py-layout-section-default">
-        <div className="flex flex-col gap-inset-xs p-layout-section-default bg-brand-gradient rounded-card-featured">
+        <div className="flex flex-col gap-inset-xs rounded-card-featured bg-brand-gradient p-inset-lg md:p-layout-section-default">
           <p className="text-caption-auxiliary text-brand-on-primary font-bold uppercase">
             Não perca nada
           </p>

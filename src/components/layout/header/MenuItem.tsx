@@ -9,7 +9,6 @@ type MenuItemProps = {
 
 const navLinkClassName = ({ isActive }: NavLinkRenderProps) => {
   const baseClassName = [
-    "border-b-2",
     "py-inset-md",
     "hover:text-brand-primary",
     "hover:border-brand-primary",
@@ -17,8 +16,8 @@ const navLinkClassName = ({ isActive }: NavLinkRenderProps) => {
   ].join(" ");
 
   const stateClassName = isActive
-    ? "text-brand-primary border-b-2 border-brand-primary font-semibold"
-    : "border-transparent text-foreground-primary";
+    ? "text-brand-primary font-semibold "
+    : "text-foreground-primary";
 
   return `${baseClassName} ${stateClassName}`;
 };

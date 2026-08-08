@@ -3,7 +3,7 @@ import { SectionLayout } from "../../../layout";
 export function Hero() {
   return (
     <SectionLayout>
-      <div className="flex flex-col gap-stack-xl py-layout-section-hero">
+      <div className="flex flex-col gap-stack-xl py-layout-section-spacious md:py-layout-section-hero">
         <div className="flex flex-col gap-stack-md">
           <p className="text-brand-primary text-caption-auxiliary font-bold uppercase">
             Sua cidade tem muito para viver

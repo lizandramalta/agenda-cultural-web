@@ -8,10 +8,14 @@ export function ThemeSelector() {
   const Icon = theme === "light" ? Sun : Moon;
 
   return (
-    <div
+    <button
+      type="button"
+      aria-label={
+        theme === "light" ? "Ativar tema escuro" : "Ativar tema claro"
+      }
       className="
       flex 
-      h-8 w-8 
+      min-h-11 min-w-11 
       cursor-pointer 
       items-center justify-center 
       rounded-control
@@ -20,9 +24,9 @@ export function ThemeSelector() {
       transition-opacity 
       hover:opacity-70
       "
-      onClick={() => toogleTheme()}
+      onClick={toogleTheme}
     >
-      <Icon size={ICON_SIZE} />
-    </div>
+      <Icon size={ICON_SIZE} className="text-foreground-secondary" />
+    </button>
   );
 }

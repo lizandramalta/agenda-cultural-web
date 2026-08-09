@@ -1,8 +1,8 @@
 import { createBrowserRouter } from "react-router";
-import { EventsPage, HomePage } from "../pages";
+import { EventDetailsPage, EventsPage, HomePage } from "../pages";
 import { AppLayout } from "../layout";
 
-export type Path = "/" | "/events" | "/favorites" | "/subscriptions";
+export type Path = "/" | "/events";
 
 export const routes = createBrowserRouter([
   {
@@ -15,6 +15,10 @@ export const routes = createBrowserRouter([
       {
         path: "events",
         Component: EventsPage,
+      },
+      {
+        path: "events/:eventId",
+        Component: EventDetailsPage,
       },
     ],
   },

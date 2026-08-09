@@ -66,7 +66,7 @@ export function EventCard({ eventData }: EventCardProps) {
 
         <div className="flex items-end justify-end border-t-2 border-foreground-default p-inset-md">
           <NavLink
-            to={"/events"}
+            to={`/events/${eventData.id}`}
             className="flex min-h-11 items-center gap-inline-2xs text-foreground-link text-body-secondary font-bold"
           >
             <span>Ver detalhes</span>

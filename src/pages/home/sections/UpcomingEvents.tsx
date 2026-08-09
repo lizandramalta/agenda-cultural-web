@@ -4,8 +4,11 @@ import { CalendarX, MoveRight, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { EventCategory, type EventData } from "../../../@types";
 import { getUpcomingEvents } from "../../../service";
-import { EventCard } from "../../../components/ui/EventCard";
-import { EventCardShimmer } from "../../../components/ui/EventCardShimmer";
+import {
+  EventCard,
+  EventCardShimmer,
+  FeedbackState,
+} from "../../../components";
 import { AxiosError } from "axios";
 
 type DatePreset = "today" | "tomorrow" | "weekend";
@@ -290,15 +293,11 @@ export function UpcomingEvents() {
                 ))}
               </div>
             ) : (
-              <div className="flex min-h-64 flex-col items-center justify-center gap-stack-sm rounded-card border-2 border-foreground-default bg-surface-card p-inset-lg text-center">
-                <CalendarX size={32} className="text-icon-secondary" />
-                <p className="text-body-primary font-bold text-foreground-primary">
-                  Nenhum evento encontrado
-                </p>
-                <p className="text-caption-auxiliary text-foreground-secondary">
-                  Tente escolher outro período ou categoria.
-                </p>
-              </div>
+              <FeedbackState
+                icon={CalendarX}
+                title="Nenhum evento encontrado"
+                description="Tente escolher outro período ou categoria."
+              />
             )}
           </div>
         </div>

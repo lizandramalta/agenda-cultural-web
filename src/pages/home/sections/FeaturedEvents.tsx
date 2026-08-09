@@ -4,8 +4,7 @@ import { MoveRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { EventData } from "../../../@types";
 import { getFeaturedEvents } from "../../../service";
-import { EventCard } from "../../../components/ui/EventCard";
-import { EventCardShimmer } from "../../../components/ui/EventCardShimmer";
+import { EventCard, EventCardShimmer } from "../../../components";
 import { AxiosError } from "axios";
 
 export function FeaturedEvents() {

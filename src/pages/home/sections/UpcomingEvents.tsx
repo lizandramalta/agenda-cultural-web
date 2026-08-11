@@ -218,7 +218,7 @@ export function UpcomingEvents() {
 
             <button
               type="button"
-              className="min-h-11 cursor-pointer rounded-control bg-brand-primary px-inset-md py-inset-sm text-body-secondary font-bold text-brand-on-primary transition-colors hover:bg-brand-primary-hover"
+              className="min-h-11 cursor-pointer rounded-control bg-brand-primary-hover px-inset-md py-inset-sm text-body-secondary font-bold text-brand-on-primary transition-colors hover:bg-brand-primary-pressed"
               onClick={applyFilters}
             >
               Aplicar filtros
@@ -246,7 +246,7 @@ export function UpcomingEvents() {
               >
                 <SlidersHorizontal size={16} aria-hidden="true" />
                 <span>Filtros</span>
-                <span className="flex h-8 min-w-8 items-center justify-center rounded-full bg-brand-primary px-inline-2xs text-brand-on-primary">
+                <span className="flex h-8 min-w-8 items-center justify-center rounded-full bg-brand-primary-hover px-inline-2xs text-brand-on-primary">
                   {activeFiltersCount}
                 </span>
               </button>

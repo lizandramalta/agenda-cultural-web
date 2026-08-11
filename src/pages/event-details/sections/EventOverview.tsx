@@ -57,7 +57,7 @@ export function EventOverview({ event }: Props) {
               href={event.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-11 w-full items-center justify-center gap-inline-xs rounded-control bg-brand-primary px-inset-md py-inset-sm text-body-secondary font-bold text-brand-on-primary transition-colors hover:bg-brand-primary-hover sm:w-fit"
+              className="flex min-h-11 w-full items-center justify-center gap-inline-xs rounded-control bg-brand-primary-hover px-inset-md py-inset-sm text-body-secondary font-bold text-brand-on-primary transition-colors hover:bg-brand-primary-pressed sm:w-fit"
             >
               Ver página oficial do evento
               <ExternalLink size={16} />

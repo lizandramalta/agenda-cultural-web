@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
 @import "leaflet/dist/leaflet.css";
 
 @import "tailwindcss";
@@ -40,10 +39,10 @@
      Accent
      --------------------------------------------------------- */
 
-  --theme-accent-pink: #ec4899;
+  --theme-accent-pink: #be185d;
   --theme-accent-pink-soft: #fce7f3;
 
-  --theme-accent-blue: #2563eb;
+  --theme-accent-blue: #1d4ed8;
   --theme-accent-blue-soft: #dbeafe;
 
   --theme-accent-green: #047857;
@@ -149,7 +148,7 @@
      Brand
      --------------------------------------------------------- */
 
-  --theme-brand-primary: #8b5cf6;
+  --theme-brand-primary: #a78bfa;
   --theme-brand-on-primary: #ffffff;
 
   --theme-brand-primary-hover: #7c3aed;

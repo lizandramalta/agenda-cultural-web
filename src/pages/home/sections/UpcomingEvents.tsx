@@ -5,10 +5,10 @@ import { useState } from "react";
 import { NavLink } from "react-router";
 import {
   EventCategory,
-  EventCard,
   EventCardShimmer,
   getUpcomingEvents,
   type UpcomingEventsFilters,
+  UpcomingEventsGrid,
 } from "@/features/events";
 import { FeedbackState } from "@/shared/components";
 import { PageContainer } from "@/shared/layout";
@@ -273,11 +273,7 @@ export function UpcomingEvents() {
                 <EventCardShimmer key={index} />
               ))
             ) : events.length > 0 ? (
-              <div className="grid grid-cols-1 gap-inset-lg md:grid-cols-2 xl:grid-cols-3">
-                {events.map((event) => (
-                  <EventCard key={event.id} eventData={event} />
-                ))}
-              </div>
+              <UpcomingEventsGrid events={events} />
             ) : (
               <FeedbackState
                 icon={CalendarX}

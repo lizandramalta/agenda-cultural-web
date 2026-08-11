@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
 
 type LocationMapProps = {
@@ -7,7 +8,10 @@ type LocationMapProps = {
 };
 
 export function LocationMap({ latitude, longitude, name }: LocationMapProps) {
-  const position: [number, number] = [latitude, longitude];
+  const position = useMemo<[number, number]>(
+    () => [latitude, longitude],
+    [latitude, longitude],
+  );
 
   return (
     <div className="h-80 w-full overflow-hidden rounded-card-featured">

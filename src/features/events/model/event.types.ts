@@ -35,6 +35,7 @@ export type EventData = {
   name: string;
   category: EventCategory;
   image?: string;
+  imageSrcSet?: string;
   startDate?: string;
   startTime?: string;
   endDate?: string;

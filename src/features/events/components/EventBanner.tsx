@@ -14,7 +14,10 @@ export function EventBanner({ event }: EventBannerProps) {
             <img
               className="h-full w-full object-cover"
               src={event.image}
+              srcSet={event.imageSrcSet}
+              sizes="100vw"
               alt={event.name}
+              fetchPriority="high"
             />
           </div>
         ) : (

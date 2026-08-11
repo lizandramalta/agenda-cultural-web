@@ -16,7 +16,11 @@ export function EventCard({ eventData }: EventCardProps) {
           <img
             className="h-full w-full object-cover"
             src={eventData.image}
+            srcSet={eventData.imageSrcSet}
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
             alt={eventData.name}
+            loading="lazy"
+            decoding="async"
           />
         ) : (
           <div className="h-full w-full bg-brand-gradient" />

@@ -13,7 +13,7 @@ const parseCoordinate = (coordinate?: string): number | undefined => {
   return Number.isFinite(parsedCoordinate) ? parsedCoordinate : undefined;
 };
 
-function getMainImage(images?: TicketmasterImage[]) {
+function getEventImage(images?: TicketmasterImage[]) {
   const eventImages = images?.filter((image) => !image.fallback) ?? [];
 
   const landscapeImages = eventImages
@@ -23,20 +23,38 @@ function getMainImage(images?: TicketmasterImage[]) {
     });
 
   const mainImage = landscapeImages[0] ?? eventImages[0] ?? images?.[0];
+  const responsiveImages = landscapeImages.length
+    ? landscapeImages
+    : mainImage
+      ? [mainImage]
+      : [];
+  const uniqueImagesByWidth = new Map<number, TicketmasterImage>();
 
-  return mainImage?.url;
+  responsiveImages.forEach((image) => {
+    uniqueImagesByWidth.set(image.width, image);
+  });
+
+  return {
+    src: mainImage?.url,
+    srcSet: Array.from(uniqueImagesByWidth.values())
+      .sort((firstImage, secondImage) => firstImage.width - secondImage.width)
+      .map((image) => `${image.url} ${image.width}w`)
+      .join(", "),
+  };
 }
 
 export const mapEventDTOToEventData = (
   event: TicketmasterEventDTO,
 ): EventData => {
   const venue = event._embedded?.venues?.[0];
+  const eventImage = getEventImage(event.images);
 
   return {
     id: event.id,
     name: event.name,
     category: mapEventCategory(event.classifications),
-    image: getMainImage(event.images),
+    image: eventImage.src,
+    imageSrcSet: eventImage.srcSet || undefined,
     startDate: event.dates?.start?.localDate,
     startTime: event.dates?.start?.localTime,
     endDate: event.dates?.end?.localDate,

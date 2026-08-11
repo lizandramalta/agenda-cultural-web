@@ -1,70 +1,83 @@
+import { useQuery } from "@tanstack/react-query";
+import { CalendarX, MoveRight } from "lucide-react";
 import { NavLink } from "react-router";
-import { SectionLayout } from "../../../layout";
-import { MoveRight } from "lucide-react";
-import { useEffect, useState } from "react";
-import type { EventData } from "../../../@types";
-import { getFeaturedEvents } from "../../../service";
-import { EventCard, EventCardShimmer } from "../../../components";
-import { AxiosError } from "axios";
+import {
+  EventCard,
+  EventCardShimmer,
+  getFeaturedEvents,
+} from "@/features/events";
+import { FeedbackState } from "@/shared/components";
+import { PageContainer } from "@/shared/layout";
 
 export function FeaturedEvents() {
-  const [events, setEvents] = useState<EventData[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const {
+    data: events = [],
+    isError,
+    isPending,
+  } = useQuery({
+    queryKey: ["featured-events"],
+    queryFn: getFeaturedEvents,
+  });
 
-  const fetchEvents = async () => {
-    try {
-      const eventsData = await getFeaturedEvents();
-      setEvents(eventsData);
-    } catch (error) {
-      console.log("Deu ruim: ", error);
-      if (error instanceof AxiosError) {
-        console.log(error.message);
-        console.log(error.response);
-      }
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  const hasEvents = Boolean(events.length);
 
-  useEffect(() => {
-    fetchEvents();
-  }, []);
+  if (isError) {
+    return (
+      <PageContainer>
+        <FeedbackState
+          icon={CalendarX}
+          title="Não foi possível carregar os eventos"
+          description="Tente novamente em alguns instantes."
+          role="alert"
+        />
+      </PageContainer>
+    );
+  }
 
   return (
-    <SectionLayout>
+    <PageContainer>
       <div className="flex flex-col gap-inset-lg py-layout-section-default">
         <div className="flex flex-col gap-stack-sm sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-col gap-stack-sm">
-            <h3 className="text-foreground-primary text-heading-section font-bold">
+            <h2 className="text-foreground-primary text-heading-section font-bold">
               Eventos em destaque
-            </h3>
-            <p className="text-brand-secondary text-caption-auxiliary">
-              Eventos em destaque
-            </p>
+            </h2>
+            <p>Uma seleção de experiências culturais para você descobrir</p>
           </div>
           <NavLink
-            to={"/events"}
+            to="/events"
             className="flex min-h-11 items-center gap-inline-2xs self-start text-foreground-link text-body-secondary font-bold sm:self-auto"
           >
             <span>Ver todos</span>
-            <MoveRight size={12} />
+            <MoveRight size={12} aria-hidden="true" />
           </NavLink>
         </div>
 
         <div
           className="grid grid-cols-1 gap-inset-lg md:grid-cols-2 lg:grid-cols-3"
-          role={isLoading ? "status" : undefined}
-          aria-label={isLoading ? "Buscando eventos em destaque" : undefined}
+          aria-busy={isPending}
+          aria-live="polite"
         >
-          {isLoading
-            ? Array.from({ length: 3 }, (_, index) => (
-                <EventCardShimmer key={index} />
-              ))
-            : events.map((event) => (
-                <EventCard key={event.id} eventData={event} />
-              ))}
+          {isPending &&
+            Array.from({ length: 3 }, (_, index) => (
+              <EventCardShimmer key={index} />
+            ))}
+
+          {!isPending && !hasEvents && (
+            <div className="col-span-full">
+              <FeedbackState
+                icon={CalendarX}
+                title="Nenhum evento em destaque"
+              />
+            </div>
+          )}
+
+          {!isPending &&
+            events.map((event) => (
+              <EventCard key={event.id} eventData={event} />
+            ))}
         </div>
       </div>
-    </SectionLayout>
+    </PageContainer>
   );
 }

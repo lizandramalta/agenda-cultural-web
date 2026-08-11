@@ -1,5 +1,10 @@
-import { Banner, Categories, FeaturedEvents, Hero } from "./sections";
-import { UpcomingEvents } from "./sections/UpcomingEvents";
+import {
+  Banner,
+  Categories,
+  FeaturedEvents,
+  Hero,
+  UpcomingEvents,
+} from "./sections";
 
 export function HomePage() {
   return (

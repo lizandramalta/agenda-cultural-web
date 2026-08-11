@@ -1,8 +1,8 @@
-import { SectionLayout } from "../../../layout";
+import { PageContainer } from "@/shared/layout";
 
 export function Hero() {
   return (
-    <SectionLayout>
+    <PageContainer>
       <div className="flex flex-col gap-stack-xl py-layout-section-spacious md:py-layout-section-hero">
         <div className="flex flex-col gap-stack-md">
           <p className="text-brand-primary text-caption-auxiliary font-bold uppercase">
@@ -17,6 +17,6 @@ export function Hero() {
           </p>
         </div>
       </div>
-    </SectionLayout>
+    </PageContainer>
   );
 }

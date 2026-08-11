@@ -1,6 +1,6 @@
 import { MoveRight } from "lucide-react";
-import { EventCategory } from "../../../@types";
-import { SectionLayout } from "../../../layout";
+import { EventCategory } from "@/features/events";
+import { PageContainer } from "@/shared/layout";
 
 const categoryAvatarColors: Record<EventCategory, string> = {
   [EventCategory.MUSIC]: "bg-accent-pink-soft text-accent-pink",
@@ -22,7 +22,7 @@ type CategoriesProps = {
 
 export function Categories({ onSelect }: CategoriesProps) {
   return (
-    <SectionLayout>
+    <PageContainer>
       <div className="flex flex-col gap-inset-lg py-layout-section-default">
         <div className="flex flex-col gap-stack-sm sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-col gap-stack-sm">
@@ -41,7 +41,7 @@ export function Categories({ onSelect }: CategoriesProps) {
           ))}
         </div>
       </div>
-    </SectionLayout>
+    </PageContainer>
   );
 }
 
@@ -54,21 +54,7 @@ function CategoryCard({ label, onSelect }: CategoryCardProps) {
 
   return (
     <div
-      className="
-      bg-surface-card
-      rounded-card
-      border-2
-      border-foreground-default
-      flex 
-      items-center 
-      justify-between 
-      px-inset-md 
-      py-inset-lg 
-      cursor-pointer     
-      min-h-11
-      transition-opacity 
-      hover:opacity-70
-      "
+      className="bg-surface-card rounded-card border-2 border-foreground-default flex items-center justify-between px-inset-md py-inset-lg cursor-pointer min-h-11 transition-opacity hover:opacity-70"
       onClick={() => onSelect?.(label)}
     >
       <div className="flex items-center gap-inline-sm">

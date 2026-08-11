@@ -1,17 +1,25 @@
-import { NavLink } from "react-router";
-import { SectionLayout } from "../../../layout";
+import { useQuery } from "@tanstack/react-query";
+import { nextSaturday } from "date-fns";
 import { CalendarX, MoveRight, SlidersHorizontal, X } from "lucide-react";
-import { useEffect, useState } from "react";
-import { EventCategory, type EventData } from "../../../@types";
-import { getUpcomingEvents } from "../../../service";
+import { useState } from "react";
+import { NavLink } from "react-router";
 import {
+  EventCategory,
   EventCard,
   EventCardShimmer,
-  FeedbackState,
-} from "../../../components";
-import { AxiosError } from "axios";
+  getUpcomingEvents,
+  type UpcomingEventsFilters,
+} from "@/features/events";
+import { FeedbackState } from "@/shared/components";
+import { PageContainer } from "@/shared/layout";
+import { DateUtils } from "@/shared/lib";
 
 type DatePreset = "today" | "tomorrow" | "weekend";
+
+type EventFilters = {
+  datePreset?: DatePreset;
+  category?: EventCategory;
+};
 
 const datePresets: { label: string; value: DatePreset }[] = [
   { label: "Hoje", value: "today" },
@@ -19,120 +27,97 @@ const datePresets: { label: string; value: DatePreset }[] = [
   { label: "Fim de semana", value: "weekend" },
 ];
 
-function endOfDay(date: Date) {
-  const result = new Date(date);
-  result.setHours(23, 59, 59, 0);
-  return result;
-}
-
 function getDateRange(preset?: DatePreset) {
   if (!preset) return {};
 
-  const now = new Date();
+  const today = DateUtils.getTodayDate();
 
   if (preset === "today") {
     return {
-      startDate: now.toISOString(),
-      endDate: endOfDay(now).toISOString(),
+      startDate: today.toISOString(),
+      endDate: DateUtils.getEndOfDay(today).toISOString(),
     };
   }
 
   if (preset === "tomorrow") {
-    const tomorrow = new Date(now);
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    tomorrow.setHours(0, 0, 0, 0);
+    const tomorrow = DateUtils.getNextDate(today);
 
     return {
       startDate: tomorrow.toISOString(),
-      endDate: endOfDay(tomorrow).toISOString(),
+      endDate: DateUtils.getEndOfDay(tomorrow).toISOString(),
     };
   }
 
-  const day = now.getDay();
-  const daysUntilSaturday = day === 0 ? 0 : (6 - day + 7) % 7;
-  const saturday = new Date(now);
-  saturday.setDate(saturday.getDate() + daysUntilSaturday);
-
-  if (day !== 0 && day !== 6) {
-    saturday.setHours(0, 0, 0, 0);
-  }
-
-  const sunday = new Date(saturday);
-  if (day !== 0) sunday.setDate(sunday.getDate() + 1);
+  const saturday = today.getDay() === 6 ? today : nextSaturday(today);
+  const sunday = DateUtils.getNextDate(saturday);
 
   return {
-    startDate: day === 0 ? now.toISOString() : saturday.toISOString(),
-    endDate: endOfDay(sunday).toISOString(),
+    startDate: DateUtils.getStartOfDay(saturday).toISOString(),
+    endDate: DateUtils.getEndOfDay(sunday).toISOString(),
   };
 }
 
 export function UpcomingEvents() {
-  const [events, setEvents] = useState<EventData[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [datePreset, setDatePreset] = useState<DatePreset>();
-  const [category, setCategory] = useState<EventCategory>();
-  const [appliedDatePreset, setAppliedDatePreset] = useState<DatePreset>();
-  const [appliedCategory, setAppliedCategory] = useState<EventCategory>();
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [draftFilters, setDraftFilters] = useState<EventFilters>({});
+  const [appliedFilters, setAppliedFilters] = useState<EventFilters>({});
+  const [queryFilters, setQueryFilters] = useState<UpcomingEventsFilters>({
+    category: appliedFilters.category,
+    ...getDateRange(appliedFilters.datePreset),
+  });
+
+  const {
+    data: events,
+    isPending,
+    isError,
+  } = useQuery({
+    queryKey: ["upcoming-events", queryFilters],
+    queryFn: () => getUpcomingEvents(queryFilters),
+  });
   const activeFiltersCount =
-    Number(Boolean(appliedDatePreset)) + Number(Boolean(appliedCategory));
-
-  const fetchEvents = async (
-    filters: Parameters<typeof getUpcomingEvents>[0] = {},
-  ) => {
-    setIsLoading(true);
-
-    try {
-      const eventsData = await getUpcomingEvents(filters);
-      setEvents(eventsData);
-    } catch (error) {
-      setEvents([]);
-      console.log("Deu ruim: ", error);
-      if (error instanceof AxiosError) {
-        console.log(error.message);
-        console.log(error.response);
-      }
-    } finally {
-      setIsLoading(false);
-    }
-  };
+    Number(Boolean(appliedFilters.category)) +
+    Number(Boolean(appliedFilters.datePreset));
 
   const applyFilters = () => {
-    setAppliedDatePreset(datePreset);
-    setAppliedCategory(category);
-    fetchEvents({
-      ...getDateRange(datePreset),
-      category,
+    setAppliedFilters(draftFilters);
+    setQueryFilters({
+      category: draftFilters.category,
+      ...getDateRange(draftFilters.datePreset),
     });
     setFiltersOpen(false);
   };
 
+  const toggleDatePreset = (datePreset: DatePreset) => {
+    setDraftFilters((current) => ({
+      ...current,
+      datePreset: current.datePreset === datePreset ? undefined : datePreset,
+    }));
+  };
+
+  const toggleCategory = (category: EventCategory) => {
+    setDraftFilters((current) => ({
+      ...current,
+      category: current.category === category ? undefined : category,
+    }));
+  };
+
   const clearFilters = () => {
-    setDatePreset(undefined);
-    setCategory(undefined);
-    setAppliedDatePreset(undefined);
-    setAppliedCategory(undefined);
-    fetchEvents();
+    setDraftFilters({});
+    setAppliedFilters({});
+    setQueryFilters({});
   };
 
   const openFilters = () => {
-    setDatePreset(appliedDatePreset);
-    setCategory(appliedCategory);
+    setDraftFilters(appliedFilters);
     setFiltersOpen(true);
   };
 
   const closeFilters = () => {
-    setDatePreset(appliedDatePreset);
-    setCategory(appliedCategory);
     setFiltersOpen(false);
   };
 
-  useEffect(() => {
-    fetchEvents();
-  }, []);
-
   return (
-    <SectionLayout>
+    <PageContainer>
       <div className="grid grid-cols-1 gap-layout-section-compact py-layout-section-default lg:grid-cols-[28.8rem_minmax(0,1fr)]">
         <div
           id="event-filters"
@@ -172,7 +157,7 @@ export function UpcomingEvents() {
                   aria-label="Fechar filtros"
                   onClick={closeFilters}
                 >
-                  <X size={20} />
+                  <X size={20} aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -183,7 +168,7 @@ export function UpcomingEvents() {
               </legend>
               <div className="flex flex-wrap gap-inline-xs">
                 {datePresets.map((preset) => {
-                  const isSelected = datePreset === preset.value;
+                  const isSelected = draftFilters.datePreset === preset.value;
 
                   return (
                     <button
@@ -195,7 +180,7 @@ export function UpcomingEvents() {
                           ? "border-brand-primary bg-brand-primary-soft text-brand-primary"
                           : "border-foreground-tertiary bg-surface-card text-foreground-secondary hover:bg-surface-hover"
                       }`}
-                      onClick={() => setDatePreset(preset.value)}
+                      onClick={() => toggleDatePreset(preset.value)}
                     >
                       {preset.label}
                     </button>
@@ -210,7 +195,7 @@ export function UpcomingEvents() {
               </legend>
               <div className="flex flex-wrap gap-inline-xs">
                 {Object.values(EventCategory).map((eventCategory) => {
-                  const isSelected = category === eventCategory;
+                  const isSelected = draftFilters.category === eventCategory;
 
                   return (
                     <button
@@ -222,7 +207,7 @@ export function UpcomingEvents() {
                           ? "border-brand-primary bg-brand-primary-soft text-brand-primary"
                           : "border-foreground-tertiary bg-surface-card text-foreground-secondary hover:bg-surface-hover"
                       }`}
-                      onClick={() => setCategory(eventCategory)}
+                      onClick={() => toggleCategory(eventCategory)}
                     >
                       {eventCategory}
                     </button>
@@ -243,9 +228,9 @@ export function UpcomingEvents() {
         <div className="contents">
           <div className="order-1 flex min-w-0 flex-col gap-stack-sm lg:col-span-2 lg:col-start-1 lg:order-2 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex min-w-0 flex-1 flex-col gap-stack-sm">
-              <h3 className="text-foreground-primary text-heading-section font-bold">
+              <h2 className="text-foreground-primary text-heading-section font-bold">
                 Próximos eventos
-              </h3>
+              </h2>
               <p className="text-brand-secondary text-caption-auxiliary">
                 Planeje sua agenda cultural
               </p>
@@ -259,33 +244,34 @@ export function UpcomingEvents() {
                 aria-controls="event-filters"
                 onClick={openFilters}
               >
-                <SlidersHorizontal size={16} />
+                <SlidersHorizontal size={16} aria-hidden="true" />
                 <span>Filtros</span>
                 <span className="flex h-8 min-w-8 items-center justify-center rounded-full bg-brand-primary px-inline-2xs text-brand-on-primary">
                   {activeFiltersCount}
                 </span>
               </button>
               <NavLink
-                to={"/events"}
+                to="/events"
                 className="flex min-h-11 items-center gap-inline-2xs text-foreground-link text-body-secondary font-bold"
               >
                 <span>Ver todos</span>
-                <MoveRight size={12} />
+                <MoveRight size={12} aria-hidden="true" />
               </NavLink>
             </div>
           </div>
 
           <div className="order-3 min-w-0 lg:col-start-2 lg:row-start-2">
-            {isLoading ? (
-              <div
-                className="grid grid-cols-1 gap-inset-lg md:grid-cols-2 xl:grid-cols-3"
-                role="status"
-                aria-label="Buscando eventos"
-              >
-                {Array.from({ length: 6 }, (_, index) => (
-                  <EventCardShimmer key={index} />
-                ))}
-              </div>
+            {isError ? (
+              <FeedbackState
+                icon={CalendarX}
+                title="Não foi possível carregar os eventos"
+                description="Tente novamente em alguns instantes."
+                role="alert"
+              />
+            ) : isPending ? (
+              Array.from({ length: 6 }, (_, index) => (
+                <EventCardShimmer key={index} />
+              ))
             ) : events.length > 0 ? (
               <div className="grid grid-cols-1 gap-inset-lg md:grid-cols-2 xl:grid-cols-3">
                 {events.map((event) => (
@@ -302,6 +288,6 @@ export function UpcomingEvents() {
           </div>
         </div>
       </div>
-    </SectionLayout>
+    </PageContainer>
   );
 }

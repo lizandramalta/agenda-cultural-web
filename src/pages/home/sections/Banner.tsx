@@ -1,8 +1,8 @@
-import { SectionLayout } from "../../../layout";
+import { PageContainer } from "@/shared/layout";
 
 export function Banner() {
   return (
-    <SectionLayout>
+    <PageContainer>
       <div className="flex flex-col gap-inset-lg py-layout-section-default">
         <div className="flex flex-col gap-inset-xs rounded-card-featured bg-brand-gradient p-inset-lg md:p-layout-section-default">
           <p className="text-caption-auxiliary text-brand-on-primary font-bold uppercase">
@@ -16,6 +16,6 @@ export function Banner() {
           </p>
         </div>
       </div>
-    </SectionLayout>
+    </PageContainer>
   );
 }

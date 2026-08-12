@@ -1,20 +1,17 @@
 import { useQuery } from "@tanstack/react-query";
-import { nextSaturday } from "date-fns";
 import { CalendarX, MoveRight, SlidersHorizontal, X } from "lucide-react";
 import { useState } from "react";
 import { NavLink } from "react-router";
 import {
   EventCategory,
-  EventCardShimmer,
   getUpcomingEvents,
   type UpcomingEventsFilters,
-  UpcomingEventsGrid,
+  EventsGrid,
+  EventGridShimmer,
 } from "@/features/events";
 import { FeedbackState } from "@/shared/components";
 import { PageContainer } from "@/shared/layout";
-import { DateUtils } from "@/shared/lib";
-
-type DatePreset = "today" | "tomorrow" | "weekend";
+import { getDateRange, type DatePreset } from "@/shared/lib";
 
 type EventFilters = {
   datePreset?: DatePreset;
@@ -26,36 +23,6 @@ const datePresets: { label: string; value: DatePreset }[] = [
   { label: "Amanhã", value: "tomorrow" },
   { label: "Fim de semana", value: "weekend" },
 ];
-
-function getDateRange(preset?: DatePreset) {
-  if (!preset) return {};
-
-  const today = DateUtils.getTodayDate();
-
-  if (preset === "today") {
-    return {
-      startDate: today.toISOString(),
-      endDate: DateUtils.getEndOfDay(today).toISOString(),
-    };
-  }
-
-  if (preset === "tomorrow") {
-    const tomorrow = DateUtils.getNextDate(today);
-
-    return {
-      startDate: tomorrow.toISOString(),
-      endDate: DateUtils.getEndOfDay(tomorrow).toISOString(),
-    };
-  }
-
-  const saturday = today.getDay() === 6 ? today : nextSaturday(today);
-  const sunday = DateUtils.getNextDate(saturday);
-
-  return {
-    startDate: DateUtils.getStartOfDay(saturday).toISOString(),
-    endDate: DateUtils.getEndOfDay(sunday).toISOString(),
-  };
-}
 
 const STALE_TIME = 10 * 60 * 1000; // 10 minutos
 
@@ -77,6 +44,7 @@ export function UpcomingEvents() {
     queryFn: () => getUpcomingEvents(queryFilters),
     staleTime: STALE_TIME,
   });
+
   const activeFiltersCount =
     Number(Boolean(appliedFilters.category)) +
     Number(Boolean(appliedFilters.datePreset));
@@ -272,11 +240,9 @@ export function UpcomingEvents() {
                 role="alert"
               />
             ) : isPending ? (
-              Array.from({ length: 6 }, (_, index) => (
-                <EventCardShimmer key={index} />
-              ))
+              <EventGridShimmer />
             ) : events.length > 0 ? (
-              <UpcomingEventsGrid events={events} />
+              <EventsGrid events={events} />
             ) : (
               <FeedbackState
                 icon={CalendarX}

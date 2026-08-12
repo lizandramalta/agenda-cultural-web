@@ -5,6 +5,7 @@ import type { TicketmasterDiscoveryAPIResponseDTO } from "../model/discovery-api
 import { DISCOVERY_ENDPOINT } from "./events.constants";
 import { api } from "./ticketmasterClient";
 import { categoryTerms } from "../model/event-category.constants";
+import type { EventData } from "../model";
 
 const isEmpty = (param?: string) => {
   return param?.length == 0;
@@ -57,7 +58,12 @@ export const searchEvent = async (filters: EventSearchFilters) => {
     },
   );
 
-  return (data._embedded?.events ?? [])
+  const events: EventData[] = (data._embedded?.events ?? [])
     .filter((event) => event.images.length > 0)
     .map(mapEventDTOToEventData);
+
+  return {
+    pages: data.page,
+    events,
+  };
 };

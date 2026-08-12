@@ -1,8 +1,8 @@
 import { EventCategory, type EventSearchFilters } from "@/features/events";
 import { PageContainer } from "@/shared/layout";
 import { getDatePreset, getDateRange, type DatePreset } from "@/shared/lib";
-import { ChevronDown, ChevronUp } from "lucide-react";
-import { useState } from "react";
+import { ChevronDown, ChevronUp, Locate, Search } from "lucide-react";
+import { useEffect, useState, type FocusEvent } from "react";
 import { useSearchParams } from "react-router";
 
 type EventFilters = Omit<EventSearchFilters, "startDate" | "endDate"> & {
@@ -15,6 +15,34 @@ const datePresets: { label: string; value: DatePreset }[] = [
   { label: "Fim de semana", value: "weekend" },
 ];
 
+const locations = [
+  {
+    stateCode: "SP",
+    state: "São Paulo",
+    cities: ["São Paulo", "Campinas", "Santos"],
+  },
+  {
+    stateCode: "RJ",
+    state: "Rio de Janeiro",
+    cities: ["Rio de Janeiro", "Niterói", "Petrópolis"],
+  },
+  {
+    stateCode: "MG",
+    state: "Minas Gerais",
+    cities: ["Belo Horizonte", "Ouro Preto", "Uberlândia"],
+  },
+  {
+    stateCode: "BA",
+    state: "Bahia",
+    cities: ["Salvador", "Feira de Santana", "Ilhéus"],
+  },
+];
+
+type DropdownOption = {
+  label: string;
+  value: string;
+};
+
 type FiltersProps = {
   filters: EventSearchFilters;
 };
@@ -25,6 +53,10 @@ export function Filters({ filters }: FiltersProps) {
     getDraftFilters(filters),
   );
   const [, setSearchParams] = useSearchParams();
+  const [query, setQuery] = useState(filters.query ?? "");
+  const selectedState = locations.find(
+    (location) => location.stateCode === filters.stateCode,
+  );
 
   const activeFiltersCount =
     Number(Boolean(filters.category)) + Number(Boolean(filters.startDate));
@@ -83,8 +115,103 @@ export function Filters({ filters }: FiltersProps) {
     });
   };
 
+  const selectState = (stateCode: string) => {
+    setSearchParams((params) => {
+      if (stateCode) params.set("estado", stateCode);
+      else params.delete("estado");
+      params.delete("cidade");
+      return params;
+    });
+  };
+
+  const selectCity = (city: string) => {
+    setSearchParams((params) => {
+      if (city) params.set("cidade", city);
+      else params.delete("cidade");
+      return params;
+    });
+  };
+
+  useEffect(() => {
+    const timeoutId = window.setTimeout(() => {
+      setSearchParams((params) => {
+        const normalizedQuery = query.trim();
+
+        if (normalizedQuery) {
+          params.set("keyword", normalizedQuery);
+        } else {
+          params.delete("keyword");
+        }
+
+        return params;
+      });
+    }, 400);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [query, setSearchParams]);
+
   return (
-    <div className="sticky top-[5.8rem] z-40 bg-surface-background-primary pt-inset-md ">
+    <div className="sticky top-[5.8rem] z-40 bg-surface-background-primary py-inset-md flex flex-col gap-stack-md">
+      <PageContainer>
+        <div className="bg-surface-elevated p-inset-md rounded-surface border-b-2 border-foreground-default flex flex-col md:flex-row gap-inset-md">
+          <fieldset className="min-w-0 flex-1">
+            <legend className="mb-stack-xs text-body-secondary font-bold text-foreground-primary">
+              Pesquisar
+            </legend>
+            <form
+              className="flex min-h-11 gap-inline-md text-foreground-tertiary border-2 border-foreground-default rounded-control px-inset-md items-center focus-within:border-foreground-primary"
+              onSubmit={(event) => {
+                event.preventDefault();
+              }}
+            >
+              <Search size={12} />
+              <input
+                placeholder="Eventos, artistas ou local"
+                aria-label="Pesquisar eventos"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                className="min-w-0 flex-1 bg-transparent text-foreground-primary outline-none placeholder:text-foreground-tertiary"
+                type="search"
+              />
+            </form>
+          </fieldset>
+          <fieldset className="min-w-0 flex-1">
+            <legend className="mb-stack-xs text-body-secondary font-bold text-foreground-primary">
+              Estado
+            </legend>
+            <Dropdown
+              ariaLabel="Selecionar estado"
+              icon={<Locate size={12} />}
+              value={filters.stateCode ?? ""}
+              placeholder="Todos os estados"
+              options={locations.map(({ state, stateCode }) => ({
+                label: state,
+                value: stateCode,
+              }))}
+              onChange={selectState}
+            />
+          </fieldset>
+          <fieldset className="min-w-0 flex-1">
+            <legend className="mb-stack-xs text-body-secondary font-bold text-foreground-primary">
+              Cidade
+            </legend>
+            <Dropdown
+              ariaLabel="Selecionar cidade"
+              icon={<Locate size={12} />}
+              value={filters.city ?? ""}
+              placeholder={
+                selectedState ? "Todas as cidades" : "Selecione um estado"
+              }
+              options={(selectedState?.cities ?? []).map((city) => ({
+                label: city,
+                value: city,
+              }))}
+              onChange={selectCity}
+              disabled={!selectedState}
+            />
+          </fieldset>
+        </div>
+      </PageContainer>
       <PageContainer>
         <div className="bg-surface-elevated p-inset-md rounded-surface border-b-2 border-foreground-default shadow-[0_0.8rem_1.6rem_rgb(15_23_42/12%)]">
           <div
@@ -185,6 +312,94 @@ export function Filters({ filters }: FiltersProps) {
           </div>
         </div>
       </PageContainer>
+    </div>
+  );
+}
+
+type DropdownProps = {
+  ariaLabel: string;
+  disabled?: boolean;
+  icon: React.ReactNode;
+  onChange: (value: string) => void;
+  options: DropdownOption[];
+  placeholder: string;
+  value: string;
+};
+
+function Dropdown({
+  ariaLabel,
+  disabled = false,
+  icon,
+  onChange,
+  options,
+  placeholder,
+  value,
+}: DropdownProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const selectedLabel = options.find((option) => option.value === value)?.label;
+
+  const closeWhenFocusLeaves = (event: FocusEvent<HTMLDivElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
+  };
+
+  const choose = (nextValue: string) => {
+    onChange(nextValue);
+    setIsOpen(false);
+  };
+
+  return (
+    <div className="relative" onBlur={closeWhenFocusLeaves}>
+      <button
+        type="button"
+        aria-label={ariaLabel}
+        aria-expanded={isOpen}
+        aria-haspopup="listbox"
+        disabled={disabled}
+        onClick={() => setIsOpen((current) => !current)}
+        className="flex min-h-11 w-full items-center gap-inline-md rounded-control border-2 border-foreground-default px-inset-md text-left text-foreground-primary outline-none focus-visible:border-foreground-primary disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        <span className="shrink-0 text-foreground-tertiary">{icon}</span>
+        <span
+          className={`min-w-0 flex-1 truncate ${selectedLabel ? "" : "text-foreground-tertiary"}`}
+        >
+          {selectedLabel ?? placeholder}
+        </span>
+        <ChevronDown className="shrink-0 text-foreground-tertiary" size={16} />
+      </button>
+
+      {isOpen && (
+        <div
+          role="listbox"
+          aria-label={ariaLabel}
+          className="absolute left-0 right-0 top-full z-50 mt-stack-xs max-h-60 overflow-y-auto rounded-control border-2 border-foreground-default bg-surface-elevated p-inset-xs shadow-[0_0.8rem_1.6rem_rgb(15_23_42/18%)]"
+        >
+          <button
+            type="button"
+            role="option"
+            aria-selected={!value}
+            onClick={() => choose("")}
+            className="block min-h-11 w-full rounded-control px-inset-sm py-inset-xs text-left text-foreground-secondary hover:bg-surface-hover"
+          >
+            {placeholder}
+          </button>
+          {options.map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              role="option"
+              aria-selected={option.value === value}
+              onClick={() => choose(option.value)}
+              className={`block min-h-11 w-full rounded-control px-inset-sm py-inset-xs text-left hover:bg-surface-hover ${
+                option.value === value
+                  ? "bg-surface-selected text-foreground-primary font-semibold"
+                  : "text-foreground-secondary"
+              }`}
+            >
+              {option.label}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

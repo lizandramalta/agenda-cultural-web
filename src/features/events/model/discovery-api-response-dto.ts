@@ -12,7 +12,7 @@ export type TicketmasterDiscoveryAPIResponseDTO = {
       href: string;
     };
   };
-  page?: {
+  page: {
     size: number;
     totalElements: number;
     totalPages: number;

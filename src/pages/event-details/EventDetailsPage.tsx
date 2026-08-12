@@ -7,6 +7,8 @@ import { FeedbackState } from "@/shared/components";
 import { PageContainer } from "@/shared/layout";
 import { EventLocation, EventOverview } from "./sections";
 
+const STALE_TIME = 5 * 60 * 1000; // 5 minutos
+
 export function EventDetailsPage() {
   const { eventId } = useParams<{ eventId: string }>();
   const {
@@ -18,6 +20,7 @@ export function EventDetailsPage() {
     queryKey: ["event-details", eventId],
     queryFn: () => getEventById(eventId!),
     enabled: Boolean(eventId),
+    staleTime: STALE_TIME,
   });
 
   if (isError) {

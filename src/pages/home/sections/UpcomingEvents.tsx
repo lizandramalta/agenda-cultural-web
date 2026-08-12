@@ -57,6 +57,8 @@ function getDateRange(preset?: DatePreset) {
   };
 }
 
+const STALE_TIME = 10 * 60 * 1000; // 10 minutos
+
 export function UpcomingEvents() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [draftFilters, setDraftFilters] = useState<EventFilters>({});
@@ -73,6 +75,7 @@ export function UpcomingEvents() {
   } = useQuery({
     queryKey: ["upcoming-events", queryFilters],
     queryFn: () => getUpcomingEvents(queryFilters),
+    staleTime: STALE_TIME,
   });
   const activeFiltersCount =
     Number(Boolean(appliedFilters.category)) +

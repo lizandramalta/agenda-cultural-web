@@ -59,7 +59,11 @@ export function EventLocation({ event }: Props) {
           </div>
         </div>
         {hasCoordinates && (
-          <Suspense fallback={<div className="h-80 animate-pulse rounded-card-featured bg-surface-hover" />}>
+          <Suspense
+            fallback={
+              <div className="h-80 animate-pulse rounded-card-featured bg-surface-hover" />
+            }
+          >
             <LocationMap
               latitude={latitude}
               longitude={longitude}

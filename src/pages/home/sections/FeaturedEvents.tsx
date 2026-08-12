@@ -9,6 +9,8 @@ import {
 import { FeedbackState } from "@/shared/components";
 import { PageContainer } from "@/shared/layout";
 
+const STALE_TIME = 10 * 60 * 1000; // 10 minutos
+
 export function FeaturedEvents() {
   const {
     data: events = [],
@@ -17,6 +19,7 @@ export function FeaturedEvents() {
   } = useQuery({
     queryKey: ["featured-events"],
     queryFn: getFeaturedEvents,
+    staleTime: STALE_TIME,
   });
 
   const hasEvents = Boolean(events.length);

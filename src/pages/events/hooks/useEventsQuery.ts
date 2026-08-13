@@ -1,6 +1,6 @@
 import {
   searchEvent,
-  type EventCategory,
+  readEventSearchParams,
   type EventSearchFilters,
 } from "@/features/events";
 import { useInfiniteQuery } from "@tanstack/react-query";
@@ -13,12 +13,7 @@ export function useEventsQuery() {
   const [searchParams] = useSearchParams();
 
   const filters: EventSearchFilters = {
-    query: searchParams.get("keyword") ?? undefined,
-    city: searchParams.get("cidade") ?? undefined,
-    stateCode: searchParams.get("estado") ?? undefined,
-    category: (searchParams.get("categoria") as EventCategory) ?? undefined,
-    startDate: searchParams.get("aPartirDe") ?? undefined,
-    endDate: searchParams.get("ate") ?? undefined,
+    ...readEventSearchParams(searchParams),
     size: EVENTS_PAGE_SIZE,
   };
 

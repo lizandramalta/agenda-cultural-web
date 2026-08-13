@@ -23,7 +23,11 @@ export function EventCard({ eventData }: EventCardProps) {
             decoding="async"
           />
         ) : (
-          <div className="h-full w-full bg-brand-gradient" />
+          <div
+            className="h-full w-full bg-brand-gradient"
+            role="img"
+            aria-label={`Imagem indisponível para ${eventData.name}`}
+          />
         )}
         <div
           className="pointer-events-none absolute inset-0 z-10 bg-surface-overlay"

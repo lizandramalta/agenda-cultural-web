@@ -1,4 +1,5 @@
 export { DateUtils } from "./date";
+export { PriceUtils } from "./price";
 export {
   getDatePreset,
   getDateRange,

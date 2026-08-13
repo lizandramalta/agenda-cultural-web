@@ -1,4 +1,8 @@
-import { EventCategory, type EventSearchFilters } from "@/features/events";
+import {
+  EventCategory,
+  updateEventSearchParams,
+  type EventSearchFilters,
+} from "@/features/events";
 import { PageContainer } from "@/shared/layout";
 import { getDatePreset, getDateRange, type DatePreset } from "@/shared/lib";
 import { ChevronDown, ChevronUp, Locate, Search } from "lucide-react";
@@ -84,67 +88,37 @@ export function Filters({ filters }: FiltersProps) {
 
   const clearFilters = () => {
     setDraftFilters({});
-    setSearchParams((params) => {
-      params.delete("categoria");
-      params.delete("aPartirDe");
-      params.delete("ate");
-      return params;
-    });
+    setSearchParams((params) =>
+      updateEventSearchParams(params, {
+        category: undefined,
+        startDate: undefined,
+        endDate: undefined,
+      }),
+    );
   };
 
   const applyFilters = () => {
     const { category, datePreset } = draftFilters;
     const { startDate, endDate } = getDateRange(datePreset);
 
-    setSearchParams((params) => {
-      if (category) {
-        params.set("categoria", category);
-      } else {
-        params.delete("categoria");
-      }
-
-      if (startDate && endDate) {
-        params.set("aPartirDe", startDate);
-        params.set("ate", endDate);
-      } else {
-        params.delete("aPartirDe");
-        params.delete("ate");
-      }
-
-      return params;
-    });
+    setSearchParams((params) =>
+      updateEventSearchParams(params, { category, startDate, endDate }),
+    );
   };
 
   const selectState = (stateCode: string) => {
-    setSearchParams((params) => {
-      if (stateCode) params.set("estado", stateCode);
-      else params.delete("estado");
-      params.delete("cidade");
-      return params;
-    });
+    setSearchParams((params) =>
+      updateEventSearchParams(params, { stateCode, city: undefined }),
+    );
   };
 
   const selectCity = (city: string) => {
-    setSearchParams((params) => {
-      if (city) params.set("cidade", city);
-      else params.delete("cidade");
-      return params;
-    });
+    setSearchParams((params) => updateEventSearchParams(params, { city }));
   };
 
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
-      setSearchParams((params) => {
-        const normalizedQuery = query.trim();
-
-        if (normalizedQuery) {
-          params.set("keyword", normalizedQuery);
-        } else {
-          params.delete("keyword");
-        }
-
-        return params;
-      });
+      setSearchParams((params) => updateEventSearchParams(params, { query }));
     }, 400);
 
     return () => window.clearTimeout(timeoutId);

@@ -430,14 +430,6 @@ yarn test
 yarn test:watch
 ```
 
-### Resultado dos testes
-
-<!-- Opcional: adicione um print da execução dos testes -->
-
-```md
-![Testes](./docs/images/tests.png)
-```
-
 ---
 
 ## Como executar

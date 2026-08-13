@@ -17,7 +17,7 @@ export function LocationMap({ latitude, longitude, name }: LocationMapProps) {
     <div className="h-80 w-full overflow-hidden rounded-card-featured">
       <MapContainer
         center={position}
-        zoom={50}
+        zoom={15}
         dragging={false}
         scrollWheelZoom={false}
         touchZoom={false}

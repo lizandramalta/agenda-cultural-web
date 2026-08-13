@@ -9,7 +9,7 @@ export function Banner() {
             Não perca nada
           </p>
           <p className="text-heading-page text-brand-on-primary font-bold">
-            Receba novidades culturais da sua cidade.
+            Encontre novidades culturais da sua cidade.
           </p>
           <p className="text-body-primary text-brand-on-primary font-bold">
             Uma curadoria semanal com eventos, estreias e oportunidades.

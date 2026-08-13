@@ -1,6 +1,7 @@
-import { MoveRight } from "lucide-react";
-import { EventCategory } from "@/features/events";
+import { createEventSearchParams, EventCategory } from "@/features/events";
 import { PageContainer } from "@/shared/layout";
+import { MoveRight } from "lucide-react";
+import { NavLink } from "react-router";
 
 const categoryAvatarColors: Record<EventCategory, string> = {
   [EventCategory.MUSIC]: "bg-accent-pink-soft text-accent-pink",
@@ -16,11 +17,7 @@ const categoryAvatarColors: Record<EventCategory, string> = {
   [EventCategory.OTHER]: "bg-surface-interactive text-foreground-secondary",
 };
 
-type CategoriesProps = {
-  onSelect?: (category: EventCategory) => void;
-};
-
-export function Categories({ onSelect }: CategoriesProps) {
+export function Categories() {
   return (
     <PageContainer>
       <div className="flex flex-col gap-inset-lg py-layout-section-default">
@@ -37,7 +34,7 @@ export function Categories({ onSelect }: CategoriesProps) {
 
         <div className="grid grid-cols-1 gap-inset-md sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {Object.values(EventCategory).map((category) => (
-            <CategoryCard key={category} label={category} onSelect={onSelect} />
+            <CategoryCard key={category} label={category} />
           ))}
         </div>
       </div>
@@ -45,17 +42,17 @@ export function Categories({ onSelect }: CategoriesProps) {
   );
 }
 
-type CategoryCardProps = CategoriesProps & {
+type CategoryCardProps = {
   label: EventCategory;
 };
 
-function CategoryCard({ label, onSelect }: CategoryCardProps) {
+function CategoryCard({ label }: CategoryCardProps) {
   const initials = label.slice(0, 2).toUpperCase();
 
   return (
-    <div
+    <NavLink
       className="bg-surface-card rounded-card border-2 border-foreground-default flex items-center justify-between px-inset-md py-inset-lg cursor-pointer min-h-11 transition-opacity hover:opacity-70"
-      onClick={() => onSelect?.(label)}
+      to={`/events?${createEventSearchParams({ category: label })}`}
     >
       <div className="flex items-center gap-inline-sm">
         <span
@@ -69,6 +66,6 @@ function CategoryCard({ label, onSelect }: CategoryCardProps) {
         </p>
       </div>
       <MoveRight size={12} />
-    </div>
+    </NavLink>
   );
 }

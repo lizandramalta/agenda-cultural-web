@@ -12,15 +12,35 @@ design já configurados no projeto.
    git switch learning/tailwind-workshop
    ```
 
-2. Instale as dependências e inicie o ambiente:
+2. Instale as dependências:
 
    ```bash
    yarn
+   ```
+
+3. Crie o arquivo `.env` a partir do exemplo:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Preencha sua chave da [Ticketmaster Discovery API](https://developer.ticketmaster.com/products-and-docs/apis/discovery-api/v2/):
+
+   ```env
+   VITE_TICKETMASTER_API_URL=https://app.ticketmaster.com/
+   VITE_TICKETMASTER_API_KEY=sua-chave-aqui
+   ```
+
+   O arquivo `.env` é ignorado pelo Git e não deve ser enviado ao repositório.
+
+4. Inicie o ambiente de desenvolvimento:
+
+   ```bash
    yarn dev
    ```
 
-3. Abra um componente em `src/` e adicione classes no atributo `className`.
-4. Compare o resultado com a branch `main`, que contém a interface finalizada.
+5. Abra um componente em `src/` e adicione classes no atributo `className`.
+6. Compare o resultado com a branch `main`, que contém a interface finalizada.
 
 A lógica, as rotas, os dados, a semântica e os atributos de acessibilidade já
 estão prontos. A ausência de layout visual nesta branch é proposital. O mapa é a

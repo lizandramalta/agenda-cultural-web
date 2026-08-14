@@ -6,7 +6,7 @@ O projeto foi desenvolvido como parte de um ciclo de estudos focado na consolida
 
 Os eventos são obtidos através da **Ticketmaster Discovery API**.
 
-> **Demo:** em breve
+> **Demo:** https://agenda-cultural-web-orpin.vercel.app/
 
 ---
 
@@ -375,13 +375,13 @@ As principais rotas foram avaliadas em diferentes combinações de dispositivo e
 
 ### Lighthouse
 
-<!-- Adicione aqui prints dos relatórios finais após o deploy -->
+#### Desktop
 
-```md
 ![Lighthouse Desktop](./docs/images/lighthouse-desktop.png)
 
+#### Mobile
+
 ![Lighthouse Mobile](./docs/images/lighthouse-mobile.png)
-```
 
 ---
 
@@ -412,7 +412,6 @@ Entre os cenários testados estão:
 - categorização dos eventos;
 - manipulação de search params;
 - formatação de datas;
-- formatação de preços;
 - comportamento dos cards;
 - estados da página de eventos;
 - aplicação de filtros;
@@ -443,7 +442,7 @@ yarn test:watch
 ### 1. Clone o repositório
 
 ```bash
-git clone <url-do-repositorio>
+git clone https://github.com/lizandramalta/agenda-cultural-web.git
 ```
 
 ### 2. Entre na pasta
@@ -525,19 +524,7 @@ Agrupar API, componentes e modelos relacionados ao mesmo domínio tornou mais si
 
 A criação de DTOs e mappers tornou clara a importância de evitar que contratos externos sejam utilizados diretamente em toda a aplicação.
 
-Essa separação cria uma fronteira entre:
-
-```text
-dados externos
-```
-
-e:
-
-```text
-modelo utilizado pela aplicação
-```
-
-reduzindo o acoplamento.
+Essa separação cria uma fronteira entre dados externos e modelo utilizado pela aplicação reduzindo o acoplamento.
 
 ---
 

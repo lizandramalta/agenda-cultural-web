@@ -5,10 +5,9 @@ import {
   Hero,
   UpcomingEvents,
 } from "./sections";
-
 export function HomePage() {
   return (
-    <div className="bg-surface-background-primary">
+    <div>
       <Hero />
       <Categories />
       <FeaturedEvents />

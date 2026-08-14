@@ -5,7 +5,6 @@ import { updateEventSearchParams } from "@/features/events";
 import { useSearchParams } from "react-router";
 import { useEffect, useState } from "react";
 import type { FiltersProps } from "./Filters";
-
 const locations = [
   {
     stateCode: "SP",
@@ -28,11 +27,9 @@ const locations = [
     cities: ["Salvador", "Feira de Santana", "Ilhéus"],
   },
 ];
-
 export function SearchLocationFilters({ filters }: FiltersProps) {
   const [, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState(filters.query ?? "");
-
   const selectedState = locations.find(
     (location) => location.stateCode === filters.stateCode,
   );
@@ -41,28 +38,21 @@ export function SearchLocationFilters({ filters }: FiltersProps) {
       updateEventSearchParams(params, { stateCode, city: undefined }),
     );
   };
-
   const selectCity = (city: string) => {
     setSearchParams((params) => updateEventSearchParams(params, { city }));
   };
-
   useEffect(() => {
     const timeoutId = window.setTimeout(() => {
       setSearchParams((params) => updateEventSearchParams(params, { query }));
     }, 400);
-
     return () => window.clearTimeout(timeoutId);
   }, [query, setSearchParams]);
-
   return (
     <PageContainer>
-      <div className="bg-surface-elevated p-inset-md rounded-surface border-b-2 border-foreground-default flex flex-col md:flex-row gap-inset-md">
-        <fieldset className="min-w-0 flex-1">
-          <legend className="mb-stack-xs text-body-secondary font-bold text-foreground-primary">
-            Pesquisar
-          </legend>
+      <div>
+        <fieldset>
+          <legend>Pesquisar</legend>
           <form
-            className="flex min-h-11 gap-inline-md text-foreground-tertiary border-2 border-foreground-default rounded-control px-inset-md items-center focus-within:border-foreground-primary"
             onSubmit={(event) => {
               event.preventDefault();
             }}
@@ -73,15 +63,12 @@ export function SearchLocationFilters({ filters }: FiltersProps) {
               aria-label="Pesquisar eventos"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              className="min-w-0 flex-1 bg-transparent text-foreground-primary outline-none placeholder:text-foreground-tertiary"
               type="search"
             />
           </form>
         </fieldset>
-        <fieldset className="min-w-0 flex-1">
-          <legend className="mb-stack-xs text-body-secondary font-bold text-foreground-primary">
-            Estado
-          </legend>
+        <fieldset>
+          <legend>Estado</legend>
           <Dropdown
             ariaLabel="Selecionar estado"
             icon={<Locate size={12} />}
@@ -94,10 +81,8 @@ export function SearchLocationFilters({ filters }: FiltersProps) {
             onChange={selectState}
           />
         </fieldset>
-        <fieldset className="min-w-0 flex-1">
-          <legend className="mb-stack-xs text-body-secondary font-bold text-foreground-primary">
-            Cidade
-          </legend>
+        <fieldset>
+          <legend>Cidade</legend>
           <Dropdown
             ariaLabel="Selecionar cidade"
             icon={<Locate size={12} />}

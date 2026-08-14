@@ -6,11 +6,11 @@ import { EventDetailsShimmer, getEventById } from "@/features/events";
 import { FeedbackState } from "@/shared/components";
 import { PageContainer } from "@/shared/layout";
 import { EventLocation, EventOverview } from "./sections";
-
 const STALE_TIME = 5 * 60 * 1000; // 5 minutos
-
 export function EventDetailsPage() {
-  const { eventId } = useParams<{ eventId: string }>();
+  const { eventId } = useParams<{
+    eventId: string;
+  }>();
   const {
     data: event,
     isPending,
@@ -22,13 +22,11 @@ export function EventDetailsPage() {
     enabled: Boolean(eventId),
     staleTime: STALE_TIME,
   });
-
   if (isError) {
     const message =
       error instanceof AxiosError && error.response?.status === 404
         ? "O evento solicitado não foi encontrado."
         : "Não foi possível carregar o evento. Tente novamente.";
-
     return (
       <PageContainer>
         <FeedbackState
@@ -40,7 +38,6 @@ export function EventDetailsPage() {
       </PageContainer>
     );
   }
-
   if (!eventId) {
     return (
       <PageContainer>
@@ -53,15 +50,11 @@ export function EventDetailsPage() {
       </PageContainer>
     );
   }
-
   return (
-    <div className="grid grid-cols-1 gap-inset-lg pb-layout-section-default">
+    <div>
       <PageContainer>
-        <div className="flex flex-col gap-stack-md pt-layout-section-default">
-          <NavLink
-            to="/events"
-            className="flex min-h-11 w-fit items-center gap-inline-xs text-body-secondary font-bold text-foreground-link hover:opacity-70"
-          >
+        <div>
+          <NavLink to="/events">
             <ArrowLeft size={18} />
             Voltar para eventos
           </NavLink>

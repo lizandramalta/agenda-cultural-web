@@ -1,4 +1,4 @@
-import { NavLink, type NavLinkRenderProps } from "react-router";
+import { NavLink } from "react-router";
 import type { To } from "react-router";
 
 type MenuItemProps = {
@@ -7,24 +7,9 @@ type MenuItemProps = {
   end?: boolean;
 };
 
-const navLinkClassName = ({ isActive }: NavLinkRenderProps) => {
-  const baseClassName = [
-    "py-inset-md",
-    "hover:text-brand-primary",
-    "hover:border-brand-primary",
-    "text-body-secondary",
-  ].join(" ");
-
-  const stateClassName = isActive
-    ? "text-brand-primary font-semibold "
-    : "text-foreground-primary";
-
-  return `${baseClassName} ${stateClassName}`;
-};
-
 export function MenuItem({ to, label, end }: MenuItemProps) {
   return (
-    <NavLink to={to} end={end} className={navLinkClassName}>
+    <NavLink to={to} end={end}>
       {label}
     </NavLink>
   );

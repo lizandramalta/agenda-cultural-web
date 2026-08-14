@@ -12,20 +12,19 @@ import {
 import { FeedbackState } from "@/shared/components";
 import { PageContainer } from "@/shared/layout";
 import { getDateRange, type DatePreset } from "@/shared/lib";
-
 type EventFilters = {
   datePreset?: DatePreset;
   category?: EventCategory;
 };
-
-const datePresets: { label: string; value: DatePreset }[] = [
+const datePresets: {
+  label: string;
+  value: DatePreset;
+}[] = [
   { label: "Hoje", value: "today" },
   { label: "Amanhã", value: "tomorrow" },
   { label: "Fim de semana", value: "weekend" },
 ];
-
 const STALE_TIME = 10 * 60 * 1000; // 10 minutos
-
 export function UpcomingEvents() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [draftFilters, setDraftFilters] = useState<EventFilters>({});
@@ -34,7 +33,6 @@ export function UpcomingEvents() {
     category: appliedFilters.category,
     ...getDateRange(appliedFilters.datePreset),
   });
-
   const {
     data: events,
     isPending,
@@ -44,11 +42,9 @@ export function UpcomingEvents() {
     queryFn: () => getUpcomingEvents(queryFilters),
     staleTime: STALE_TIME,
   });
-
   const activeFiltersCount =
     Number(Boolean(appliedFilters.category)) +
     Number(Boolean(appliedFilters.datePreset));
-
   const applyFilters = () => {
     setAppliedFilters(draftFilters);
     setQueryFilters({
@@ -57,74 +53,52 @@ export function UpcomingEvents() {
     });
     setFiltersOpen(false);
   };
-
   const toggleDatePreset = (datePreset: DatePreset) => {
     setDraftFilters((current) => ({
       ...current,
       datePreset: current.datePreset === datePreset ? undefined : datePreset,
     }));
   };
-
   const toggleCategory = (category: EventCategory) => {
     setDraftFilters((current) => ({
       ...current,
       category: current.category === category ? undefined : category,
     }));
   };
-
   const clearFilters = () => {
     setDraftFilters({});
     setAppliedFilters({});
     setQueryFilters({});
   };
-
   const openFilters = () => {
     setDraftFilters(appliedFilters);
     setFiltersOpen(true);
   };
-
   const closeFilters = () => {
     setFiltersOpen(false);
   };
-
   return (
     <PageContainer>
-      <div className="grid grid-cols-1 gap-layout-section-compact py-layout-section-default lg:grid-cols-[28.8rem_minmax(0,1fr)]">
+      <div>
         <div
           id="event-filters"
-          className={`${filtersOpen ? "flex" : "hidden"} fixed inset-0 z-[60] items-center justify-center bg-surface-overlay p-layout-gutter-mobile lg:static lg:order-1 lg:col-start-1 lg:row-start-2 lg:flex lg:self-start lg:bg-transparent lg:p-0`}
           aria-modal={filtersOpen || undefined}
           role={filtersOpen ? "dialog" : undefined}
           aria-labelledby="event-filters-title"
           onClick={closeFilters}
         >
-          <aside
-            className="relative flex max-h-[calc(100dvh-3.2rem)] w-full max-w-[48rem] flex-col gap-stack-lg overflow-y-auto rounded-card border-2 border-foreground-default bg-surface-elevated p-inset-md lg:max-h-none lg:max-w-none lg:overflow-visible"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-center justify-between gap-inline-sm border-b-2 border-foreground-default pb-inset-md pt-inset-md">
-              <div className="flex flex-col gap-inset-xs">
-                <span className="text-foreground-secondary text-caption-auxiliary uppercase font-bold">
-                  Explorar
-                </span>
-                <p
-                  id="event-filters-title"
-                  className="text-body-primary text-foreground-primary font-bold"
-                >
-                  Filtrar eventos
-                </p>
+          <aside onClick={(event) => event.stopPropagation()}>
+            <div>
+              <div>
+                <span>Explorar</span>
+                <p id="event-filters-title">Filtrar eventos</p>
               </div>
-              <div className="flex items-center gap-inline-xs">
-                <button
-                  type="button"
-                  className="min-h-11 cursor-pointer px-inset-xs text-caption-auxiliary font-bold text-foreground-link hover:opacity-70"
-                  onClick={clearFilters}
-                >
+              <div>
+                <button type="button" onClick={clearFilters}>
                   Limpar
                 </button>
                 <button
                   type="button"
-                  className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-control text-icon-primary hover:bg-surface-hover lg:hidden"
                   aria-label="Fechar filtros"
                   onClick={closeFilters}
                 >
@@ -133,24 +107,16 @@ export function UpcomingEvents() {
               </div>
             </div>
 
-            <fieldset className="flex flex-col border-b-2 border-foreground-default pb-inset-md pt-inset-md">
-              <legend className="mb-stack-xs text-body-secondary font-bold text-foreground-primary">
-                Quando
-              </legend>
-              <div className="flex flex-wrap gap-inline-xs">
+            <fieldset>
+              <legend>Quando</legend>
+              <div>
                 {datePresets.map((preset) => {
                   const isSelected = draftFilters.datePreset === preset.value;
-
                   return (
                     <button
                       key={preset.value}
                       type="button"
                       aria-pressed={isSelected}
-                      className={`min-h-11 cursor-pointer rounded-full border px-inset-sm py-inset-xs text-caption-auxiliary font-semibold transition-colors ${
-                        isSelected
-                          ? "border-brand-primary bg-brand-primary-soft text-brand-primary"
-                          : "border-foreground-tertiary bg-surface-card text-foreground-secondary hover:bg-surface-hover"
-                      }`}
                       onClick={() => toggleDatePreset(preset.value)}
                     >
                       {preset.label}
@@ -160,24 +126,16 @@ export function UpcomingEvents() {
               </div>
             </fieldset>
 
-            <fieldset className="flex flex-col border-b-2 border-foreground-default pb-inset-md pt-inset-md">
-              <legend className="mb-stack-xs text-body-secondary font-bold text-foreground-primary">
-                Categorias
-              </legend>
-              <div className="flex flex-wrap gap-inline-xs">
+            <fieldset>
+              <legend>Categorias</legend>
+              <div>
                 {Object.values(EventCategory).map((eventCategory) => {
                   const isSelected = draftFilters.category === eventCategory;
-
                   return (
                     <button
                       key={eventCategory}
                       type="button"
                       aria-pressed={isSelected}
-                      className={`min-h-11 cursor-pointer rounded-full border px-inset-sm py-inset-xs text-caption-auxiliary font-semibold transition-colors ${
-                        isSelected
-                          ? "border-brand-primary bg-brand-primary-soft text-brand-primary"
-                          : "border-foreground-tertiary bg-surface-card text-foreground-secondary hover:bg-surface-hover"
-                      }`}
                       onClick={() => toggleCategory(eventCategory)}
                     >
                       {eventCategory}
@@ -187,29 +145,20 @@ export function UpcomingEvents() {
               </div>
             </fieldset>
 
-            <button
-              type="button"
-              className="min-h-11 cursor-pointer rounded-control bg-brand-primary-hover px-inset-md py-inset-sm text-body-secondary font-bold text-brand-on-primary transition-colors hover:bg-brand-primary-pressed"
-              onClick={applyFilters}
-            >
+            <button type="button" onClick={applyFilters}>
               Aplicar filtros
             </button>
           </aside>
         </div>
-        <div className="contents">
-          <div className="order-1 flex min-w-0 flex-col gap-stack-sm lg:col-span-2 lg:col-start-1 lg:order-2 sm:flex-row sm:items-end sm:justify-between">
-            <div className="flex min-w-0 flex-1 flex-col gap-stack-sm">
-              <h2 className="text-foreground-primary text-heading-section font-bold">
-                Próximos eventos
-              </h2>
-              <p className="text-brand-secondary text-caption-auxiliary">
-                Planeje sua agenda cultural
-              </p>
+        <div>
+          <div>
+            <div>
+              <h2>Próximos eventos</h2>
+              <p>Planeje sua agenda cultural</p>
             </div>
-            <div className="flex items-center gap-inline-xs self-start sm:self-auto">
+            <div>
               <button
                 type="button"
-                className="flex min-h-11 shrink-0 cursor-pointer items-center gap-inline-xs rounded-control border-2 border-foreground-default bg-surface-elevated px-inset-sm text-caption-auxiliary font-bold text-foreground-primary lg:hidden"
                 aria-haspopup="dialog"
                 aria-expanded={filtersOpen}
                 aria-controls="event-filters"
@@ -217,21 +166,16 @@ export function UpcomingEvents() {
               >
                 <SlidersHorizontal size={16} aria-hidden="true" />
                 <span>Filtros</span>
-                <span className="flex h-8 min-w-8 items-center justify-center rounded-full bg-brand-primary-hover px-inline-2xs text-brand-on-primary">
-                  {activeFiltersCount}
-                </span>
+                <span>{activeFiltersCount}</span>
               </button>
-              <NavLink
-                to="/events"
-                className="flex min-h-11 items-center gap-inline-2xs text-foreground-link text-body-secondary font-bold"
-              >
+              <NavLink to="/events">
                 <span>Ver todos</span>
                 <MoveRight size={12} aria-hidden="true" />
               </NavLink>
             </div>
           </div>
 
-          <div className="order-3 min-w-0 lg:col-start-2 lg:row-start-2">
+          <div>
             {isError ? (
               <FeedbackState
                 icon={CalendarX}

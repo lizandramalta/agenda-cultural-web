@@ -1,4 +1,5 @@
 import { Outlet } from "react-router";
+import { ScrollToTop } from "@/shared/components";
 import { Footer } from "./Footer/Footer";
 import { Header } from "./Header/Header";
 
@@ -12,6 +13,7 @@ export function AppLayout() {
       </main>
 
       <Footer />
+      <ScrollToTop />
     </div>
   );
 }

@@ -8,7 +8,7 @@ export type FiltersProps = {
 
 export function Filters({ filters }: FiltersProps) {
   return (
-    <div className="sticky top-[5.8rem] z-40 bg-surface-background-primary py-inset-md flex flex-col gap-stack-md">
+    <div className="flex flex-col gap-stack-md py-inset-md">
       <SearchLocationFilters filters={filters} />
       <AdvancedFilters filters={filters} />
     </div>

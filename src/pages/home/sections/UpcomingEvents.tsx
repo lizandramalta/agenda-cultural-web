@@ -197,16 +197,11 @@ export function UpcomingEvents() {
           </aside>
         </div>
         <div className="contents">
-          <div className="order-1 flex min-w-0 flex-col gap-stack-sm lg:col-span-2 lg:col-start-1 lg:order-2 sm:flex-row sm:items-end sm:justify-between">
-            <div className="flex min-w-0 flex-1 flex-col gap-stack-sm">
+          <div className="order-1 flex min-w-0 flex-col gap-stack-sm lg:col-span-2 lg:col-start-1 lg:order-2">
+            <div className="flex min-w-0 items-center justify-between gap-inline-sm">
               <h2 className="text-foreground-primary text-heading-section font-bold">
                 Próximos eventos
               </h2>
-              <p className="text-brand-secondary text-caption-auxiliary">
-                Planeje sua agenda cultural
-              </p>
-            </div>
-            <div className="flex items-center gap-inline-xs self-start sm:self-auto">
               <button
                 type="button"
                 className="flex min-h-11 shrink-0 cursor-pointer items-center gap-inline-xs rounded-control border-2 border-foreground-default bg-surface-elevated px-inset-sm text-caption-auxiliary font-bold text-foreground-primary lg:hidden"
@@ -221,9 +216,14 @@ export function UpcomingEvents() {
                   {activeFiltersCount}
                 </span>
               </button>
+            </div>
+            <div className="flex min-w-0 items-center justify-between gap-inline-sm">
+              <p className="text-brand-secondary text-caption-auxiliary">
+                Planeje sua agenda cultural
+              </p>
               <NavLink
                 to="/events"
-                className="flex min-h-11 items-center gap-inline-2xs text-foreground-link text-body-secondary font-bold"
+                className="flex min-h-11 shrink-0 items-center gap-inline-2xs text-foreground-link text-body-secondary font-bold"
               >
                 <span>Ver todos</span>
                 <MoveRight size={12} aria-hidden="true" />
